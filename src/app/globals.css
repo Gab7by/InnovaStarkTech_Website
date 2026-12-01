@@ -132,13 +132,12 @@
   }
 }
 
+/* Movement only: fading would leave text near the fold unreadable until the visitor scrolls. */
 @keyframes reveal {
   from {
-    opacity: 0.2;
-    translate: 0 1rem;
+    translate: 0 1.5rem;
   }
   to {
-    opacity: 1;
     translate: 0 0;
   }
 }

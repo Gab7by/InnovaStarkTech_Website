@@ -48,6 +48,20 @@ test('fits a 320px screen without cutting text off', async ({ page }) => {
   expect(result).toEqual({ overflow: 0, clipped: [] })
 })
 
+test.describe('with motion on', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } })
+
+  test('scroll effects never fade text, wherever the page stops', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('.reveal').first()).toBeAttached()
+    const opacities = await page
+      .locator('.reveal')
+      .evaluateAll((all) => all.map((element) => getComputedStyle(element).opacity))
+    expect(opacities.length).toBeGreaterThan(0)
+    expect(opacities.filter((opacity) => opacity !== '1')).toEqual([])
+  })
+})
+
 test('has no accessibility violations', async ({ page }) => {
   await page.goto('/')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])

@@ -14,7 +14,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "lhci": "lhci autorun"
+    "lhci": "node scripts/lhci.mjs"
   },
   "dependencies": {
     "@vercel/firewall": "1.2.6",
