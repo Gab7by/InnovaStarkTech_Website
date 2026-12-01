@@ -15,7 +15,7 @@ export type Mail = {
   idempotencyKey: string
 }
 
-export type Transport = (mail: Mail) => Promise<{ error: { message: string } | null }>
+export type Transport = (mail: Mail) => Promise<{ error: { message: string; name?: string } | null }>
 
 /** Returns null until all three settings exist, so an unfinished setup sends nothing. */
 export function readMailEnv(env: Record<string, string | undefined> = process.env): MailEnv | null {

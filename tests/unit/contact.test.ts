@@ -20,9 +20,9 @@ function form(overrides: Record<string, string> = {}) {
   return data
 }
 
-function deps(result: { error: { message: string } | null } = { error: null }) {
+function deps(result: { error: { message: string; name?: string } | null } = { error: null }) {
   const sent: Mail[] = []
-  const send = vi.fn(async (mail: Mail) => {
+  const send = vi.fn(async (mail: Mail): Promise<typeof result> => {
     sent.push(mail)
     return result
   })
@@ -80,9 +80,42 @@ describe('submitContact', () => {
 
   test('quietly drops a submission that fills the hidden field', async () => {
     const d = deps()
-    expect(await submitContact(form({ website: 'spam.test' }), d)).toEqual({ status: 'sent' })
+    expect(await submitContact(form({ leave_blank: 'spam.test' }), d)).toEqual({ status: 'sent' })
     expect(d.limit).not.toHaveBeenCalled()
     expect(d.send).not.toHaveBeenCalled()
+  })
+
+  test('does not drop a real enquiry when a browser autofills a "website" field', async () => {
+    const d = deps()
+    await submitContact(form({ website: 'https://clinic.test' }), d)
+    expect(d.send).toHaveBeenCalledTimes(1)
+  })
+
+  const inFlight = { error: { message: 'in progress', name: 'concurrent_idempotent_requests' } }
+
+  test('waits and asks again when the same enquiry is still being sent', async () => {
+    const d = deps()
+    const wait = vi.fn(async () => {})
+    d.send.mockResolvedValueOnce(inFlight)
+    expect(await submitContact(form(), { ...d, wait })).toEqual({ status: 'sent' })
+    expect(d.send).toHaveBeenCalledTimes(2)
+    expect(wait).toHaveBeenCalledTimes(1)
+    const keys = d.send.mock.calls.map(([mail]) => mail.idempotencyKey)
+    expect(new Set(keys).size).toBe(1)
+  })
+
+  test('gives up after three tries rather than claim a send it cannot confirm', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const d = deps(inFlight)
+    expect(await submitContact(form(), { ...d, wait: async () => {} })).toMatchObject({ status: 'failed' })
+    expect(d.send).toHaveBeenCalledTimes(3)
+  })
+
+  test('does not retry other rejections', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const d = deps({ error: { message: 'no', name: 'validation_error' } })
+    await submitContact(form(), { ...d, wait: async () => {} })
+    expect(d.send).toHaveBeenCalledTimes(1)
   })
 
   test('returns field errors and keeps what was typed, without using up the limit', async () => {

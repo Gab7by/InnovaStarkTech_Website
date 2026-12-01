@@ -94,6 +94,7 @@ export default function PrivacyPage() {
 
         <Part title="How long we keep it">
           <p>{controller?.retention ?? <Pending label="how long enquiries are kept" />}</p>
+          <p>The services that deliver and store our email keep their own copies and records for periods they set.</p>
         </Part>
 
         <Part title="Your rights">

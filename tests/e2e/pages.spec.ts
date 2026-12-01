@@ -71,4 +71,6 @@ test('the privacy notice covers what Act 843 asks for', async ({ page }) => {
     'Complaints',
   ])
   await expect(page.getByRole('main')).toContainText('Data Protection Act, 2012 (Act 843)')
+  // Retention is not only about our inbox: the delivery services hold copies too.
+  await expect(page.getByRole('main')).toContainText('keep their own copies and records')
 })

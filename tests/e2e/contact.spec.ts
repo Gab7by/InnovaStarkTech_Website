@@ -63,6 +63,28 @@ test('keeps the typed message when sending fails', async ({ page }) => {
   await expect(page.getByRole('checkbox')).toBeChecked()
 })
 
+test('keeps the typed message when the connection drops', async ({ page }) => {
+  await page.goto('/contact')
+  // Wait until the page is interactive, so the submission goes through the browser script.
+  await page.waitForLoadState('networkidle')
+  await fill(page)
+  await page.getByLabel('Topic').selectOption('agritech')
+  await page.route('**/contact*', (route) =>
+    route.request().method() === 'POST' ? route.abort('internetdisconnected') : route.continue(),
+  )
+  await page.getByRole('button', { name: 'Send enquiry' }).click()
+  await expect(status(page)).toContainText('Your enquiry was not sent')
+  await expect(page.locator('h1')).toHaveText('Contact us')
+  await expect(page.getByLabel('Your message')).toHaveValue(message)
+  await expect(page.getByLabel('Topic')).toHaveValue('agritech')
+  await expect(page.getByRole('checkbox')).toBeChecked()
+
+  // Once the connection returns, the same form sends.
+  await page.unroute('**/contact*')
+  await page.getByRole('button', { name: 'Send enquiry' }).click()
+  await expect(status(page)).toContainText('Your enquiry has been sent')
+})
+
 test('shows server errors beside the field', async ({ page }) => {
   await page.goto('/contact')
   await fill(page, 'Too short')

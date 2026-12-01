@@ -1,11 +1,31 @@
 'use client'
 
 import Link from 'next/link'
-import { useActionState, useEffect, useRef, type ReactNode } from 'react'
+import { useActionState, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { sendEnquiry } from '@/app/contact/actions'
 import { pages } from '@/content/pages'
+import { readValues, TRAP_FIELD } from '@/lib/contact/fields'
 import { topicOptions, topics, type Topic } from '@/lib/contact/topics'
 import type { ContactState } from '@/lib/contact/submit'
+
+/** A dropped connection or a newly deployed site must not cost the visitor their message. */
+async function sendOrKeep(previous: ContactState, form: FormData): Promise<ContactState> {
+  try {
+    return await sendEnquiry(previous, form)
+  } catch {
+    return { status: 'failed', values: readValues(form) }
+  }
+}
+
+const never = () => () => {}
+
+/** False in the server's HTML and during hydration, true once the page is interactive. */
+const useInteractive = () =>
+  useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  )
 
 const control =
   'mt-2 block min-h-12 w-full rounded-field border border-line-strong bg-surface-2 px-3 py-2 text-ink aria-invalid:border-error'
@@ -41,7 +61,11 @@ function Field({
 }
 
 export function ContactForm() {
-  const [state, action, pending] = useActionState<ContactState, FormData>(sendEnquiry, { status: 'idle' })
+  // The server's HTML must hold the server action itself, so the form works without JavaScript.
+  const [state, action, pending] = useActionState<ContactState, FormData>(
+    useInteractive() ? sendOrKeep : sendEnquiry,
+    { status: 'idle' },
+  )
   const statusBox = useRef<HTMLDivElement>(null)
   const topic = useRef<HTMLSelectElement>(null)
   const copy = pages.contact
@@ -126,8 +150,15 @@ export function ContactForm() {
 
           {/* Spam trap: kept off screen and out of the tab order. */}
           <div aria-hidden="true" className="absolute -left-[9999px]">
-            <label htmlFor="website">Leave this empty</label>
-            <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+            <label htmlFor={TRAP_FIELD}>Leave this empty</label>
+            <input
+              id={TRAP_FIELD}
+              name={TRAP_FIELD}
+              tabIndex={-1}
+              autoComplete="off"
+              data-1p-ignore
+              data-lpignore="true"
+            />
           </div>
 
           <div>

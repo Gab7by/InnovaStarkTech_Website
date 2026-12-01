@@ -61,9 +61,16 @@ Set these in Vercel (and in `.env.local` locally). None is exposed to the browse
 3. **Rate limit (required):** in the project's Firewall, add a custom rule with the condition
    "@vercel/firewall", rate limit ID `contact-form`, fixed window, 5 requests per 600 seconds per IP,
    action "Rate limit". Without this rule the form is not limited; the server log says so.
-4. **Test on the preview deployment:** send an enquiry and reply to it; send six and confirm the
-   sixth is refused; run `curl -I <preview address>` and check the security headers.
-5. **Check:** every line in `docs/content-approval.md` is ticked, including the legal review of the
+4. **Skew protection:** in the Vercel project settings, turn on Skew Protection if your plan has it,
+   so a visitor with an older page open can still send the form after you deploy.
+5. **Test on the preview deployment:**
+   - Send an enquiry and reply to it.
+   - Turn JavaScript off in the browser and send one more; then press the send button twice quickly.
+     Local tests cannot prove this path on Vercel.
+   - Disconnect from the internet, press send, and confirm your message stays in the form.
+   - Send six within ten minutes and confirm the sixth is refused.
+   - Run `curl -I <preview address>` and check the security headers.
+6. **Check:** every line in `docs/content-approval.md` is ticked, including the legal review of the
    privacy page.
 
 A production build stops, naming what is missing, until the four settings, a public email, the logo,
@@ -73,5 +80,7 @@ the legal company name and the data retention period exist.
 
 - The content security policy allows inline scripts, which static Next.js pages need. Tighten it
   before adding analytics, embeds or visitor-supplied content.
-- Enquiries are not stored. If sending fails, the visitor is told and shown other ways to reach you.
+- The website keeps no copy of enquiries. Resend keeps records of sent email for a period and your
+  inbox keeps the message, so your retention statement should cover both. If sending fails, the
+  visitor is told and shown other ways to reach you.
 - `design-md/` holds third-party design references and is not part of the site.
