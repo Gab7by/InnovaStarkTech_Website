@@ -25,10 +25,17 @@ test('security headers are sent', async ({ request }) => {
 
 test('no page breaks the content security policy or logs errors', async ({ page }) => {
   const errors: string[] = []
+  // WebKit reports a link prefetch that is cut off by the next navigation as an "access control"
+  // error. Policy violations are caught separately below, so only that exact case is ignored.
+  const cancelledPrefetch = (text: string) => text.includes('_rsc=') && text.includes('due to access control checks')
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(`${page.url()} ${message.text()}`)
+    if (message.type() === 'error' && !cancelledPrefetch(message.text())) {
+      errors.push(`${page.url()} ${message.text()}`)
+    }
   })
-  page.on('pageerror', (error) => errors.push(`${page.url()} ${error.message}`))
+  page.on('pageerror', (error) => {
+    if (!cancelledPrefetch(error.message)) errors.push(`${page.url()} ${error.message}`)
+  })
   await page.addInitScript(() => {
     document.addEventListener('securitypolicyviolation', (event) =>
       console.error(`CSP blocked ${event.blockedURI} (${event.violatedDirective})`),
