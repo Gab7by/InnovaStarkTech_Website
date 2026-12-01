@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useActionState, useEffect, useRef, type ReactNode } from 'react'
 import { sendEnquiry } from '@/app/contact/actions'
 import { pages } from '@/content/pages'
-import { topicOptions, topics, type Topic } from '@/lib/contact/schema'
+import { topicOptions, topics, type Topic } from '@/lib/contact/topics'
 import type { ContactState } from '@/lib/contact/submit'
 
 const control =

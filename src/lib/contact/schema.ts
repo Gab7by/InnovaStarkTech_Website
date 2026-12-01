@@ -1,16 +1,7 @@
 import { z } from 'zod'
-import { services } from '@/content/services'
-import type { ServiceSlug } from '@/content/types'
+import { topics } from './topics'
 
-export type Topic = ServiceSlug | 'partnership' | 'other'
-
-export const topicOptions: { value: Topic; label: string }[] = [
-  ...services.map((service) => ({ value: service.slug, label: service.title })),
-  { value: 'partnership', label: 'Partnership' },
-  { value: 'other', label: 'Something else' },
-]
-
-export const topics: Topic[] = topicOptions.map((option) => option.value)
+export { topics }
 
 const optional = (max: number) =>
   z

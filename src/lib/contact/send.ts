@@ -1,7 +1,8 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import { Resend } from 'resend'
-import { topicOptions, type ContactInput } from './schema'
+import type { ContactInput } from './schema'
+import { topicOptions } from './topics'
 
 export type MailEnv = { apiKey: string; to: string; from: string }
 
