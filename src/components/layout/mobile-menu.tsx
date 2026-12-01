@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 import type { NavItem } from '@/lib/nav'
+import { NavLink } from './nav-link'
 
 const ID = 'site-menu'
 
@@ -46,14 +47,14 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
         </div>
         <nav aria-label="Main" className="mt-6 flex flex-col">
           {items.map((item) => (
-            <Link
+            <NavLink
               key={item.href}
               href={item.href}
               onClick={close}
-              className="flex min-h-14 items-center border-b border-line text-h3"
+              className="flex min-h-14 items-center border-b border-line text-h3 decoration-2 underline-offset-8 aria-[current]:underline"
             >
               {item.label}
-            </Link>
+            </NavLink>
           ))}
           <Link
             href="/contact"

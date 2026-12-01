@@ -67,6 +67,23 @@
     text-wrap: balance;
   }
 
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* The parts the browser draws take the brand's colours too. */
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-canvas);
+  }
+
+  html {
+    scrollbar-color: var(--color-line-strong) var(--color-canvas);
+    caret-color: var(--color-orange);
+    accent-color: var(--color-orange);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-orange);
     outline-offset: 2px;
@@ -99,6 +116,11 @@
     color: var(--color-orange);
     text-decoration-color: currentColor;
   }
+}
+
+/* Two sections on the same background share the space between them. */
+section[data-tone='canvas'] + section[data-tone='canvas'] {
+  padding-top: 0;
 }
 
 /* Orbit: the finished drawing is the default. Motion is added only when it is welcome. */

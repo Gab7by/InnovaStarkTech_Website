@@ -32,6 +32,7 @@ Change wording in `src/content/`, then run `node scripts/content-approval.mjs`.
 - [ ] services: What you gain
 - [ ] services: Sectors this serves
 - [ ] services: Talk to us about this
+- [ ] services: See how we help
 - [ ] industries: The software we can build for healthcare, education, agriculture and small businesses in Ghana.
 - [ ] industries: Industries we serve
 - [ ] industries: Healthcare, education, agriculture and small businesses: the areas where we see everyday problems that good software can ease.

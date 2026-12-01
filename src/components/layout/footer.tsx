@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { projects } from '@/content/projects'
 import { services } from '@/content/services'
 import { site } from '@/content/site'
+import { isProduction } from '@/lib/env'
 import { navItems } from '@/lib/nav'
 import { ContactChannels, SocialLinks } from './contact-channels'
 import { Logo } from './logo'
@@ -53,7 +54,8 @@ export function Footer() {
           <ContactChannels />
         </Column>
 
-        <Column title="Follow">
+        {/* The live site hides missing social links, so the column is named for what is left. */}
+        <Column title={site.socials.length > 0 || !isProduction() ? 'Follow' : 'Legal'}>
           <SocialLinks />
           <li>
             <Link href="/privacy" className={linkClass}>

@@ -15,6 +15,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
+      data-tone={tone}
       className={`scroll-mt-24 py-section ${tone === 'navy' ? 'bg-navy' : ''}`}
     >
       <div className="container-page">{children}</div>

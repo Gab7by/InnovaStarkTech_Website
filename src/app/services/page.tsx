@@ -32,6 +32,9 @@ export default function ServicesPage() {
                       <li key={benefit}>{benefit}</li>
                     ))}
                   </ul>
+                  <span className="text-link mt-5 inline-block font-semibold group-hover:text-orange">
+                    {pages.services.rowAction}
+                  </span>
                 </div>
               </Link>
             </li>

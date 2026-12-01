@@ -10,7 +10,7 @@ export function Orbit({ variant }: { variant: 'hero' | 'band' | 'lost' }) {
   const rotate = `rotate(${ARC.tilt} ${ARC.cx} ${ARC.cy})`
   const left = ARC.cx - AFRICA_VIEWBOX.width / 2
   const top = ARC.cy - AFRICA_VIEWBOX.height / 2
-  const viewBox = showAfrica ? `0 0 ${CANVAS.width} ${CANVAS.height}` : `0 80 ${CANVAS.width} 320`
+  const viewBox = showAfrica ? `0 0 ${CANVAS.width} ${CANVAS.height}` : `0 90 ${CANVAS.width} 240`
 
   return (
     <svg viewBox={viewBox} aria-hidden="true" focusable="false" className="block h-auto w-full" fill="none">
@@ -30,9 +30,12 @@ export function Orbit({ variant }: { variant: 'hero' | 'band' | 'lost' }) {
         </linearGradient>
       </defs>
 
-      <g transform={rotate} stroke={`url(#${light})`}>
-        <path className="orbit-draw" d={arcHalf('back')} pathLength="1" strokeWidth="2" opacity="0.35" />
-      </g>
+      {/* The band shows only the front sweep, as the logo does. */}
+      {showAfrica && (
+        <g transform={rotate} stroke={`url(#${light})`}>
+          <path className="orbit-draw" d={arcHalf('back')} pathLength="1" strokeWidth="2" opacity="0.35" />
+        </g>
+      )}
 
       {showAfrica && (
         <g transform={`translate(${left} ${top})`}>

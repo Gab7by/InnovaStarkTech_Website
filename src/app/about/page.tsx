@@ -37,7 +37,7 @@ export default function AboutPage() {
         <h2 id="philosophy-title" className="text-h2">
           {copy.philosophy}
         </h2>
-        <blockquote className="mt-8 max-w-3xl font-display text-h3 font-medium">
+        <blockquote className="mt-8 max-w-4xl font-display text-h2 text-balance">
           <p>“{about.philosophy.quote}”</p>
         </blockquote>
         <div className="mt-8 flex max-w-[62ch] flex-col gap-4 text-ink-muted">

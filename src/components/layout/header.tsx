@@ -4,6 +4,7 @@ import { projects } from '@/content/projects'
 import { navItems } from '@/lib/nav'
 import { Logo } from './logo'
 import { MobileMenu } from './mobile-menu'
+import { NavLink } from './nav-link'
 
 export function Header() {
   const items = navItems(projects.length)
@@ -16,13 +17,13 @@ export function Header() {
         </Link>
         <nav aria-label="Main" className="hidden items-center md:flex">
           {items.map((item) => (
-            <Link
+            <NavLink
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-11 items-center rounded-full px-3 text-ink-muted hover:text-ink lg:px-4"
+              className="inline-flex min-h-11 items-center rounded-full px-3 text-ink-muted decoration-2 underline-offset-8 hover:text-ink aria-[current]:text-ink aria-[current]:underline lg:px-4"
             >
               {item.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
         <div className="hidden md:block">

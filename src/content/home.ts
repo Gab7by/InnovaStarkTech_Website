@@ -10,5 +10,6 @@ export const home = {
     direction: "Where we're headed",
     cta: 'Have a problem worth solving?',
   },
+  sectorAction: 'See what we can build',
   ctaBody: 'Tell us what is slowing your organisation down.',
 }
