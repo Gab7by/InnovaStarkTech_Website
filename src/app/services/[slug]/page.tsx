@@ -3,11 +3,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CtaBand } from '@/components/sections/cta-band'
 import { ButtonLink } from '@/components/ui/button-link'
+import { JsonLd } from '@/components/ui/json-ld'
 import { PageHeader } from '@/components/ui/page-header'
 import { Section } from '@/components/ui/section'
 import { pages } from '@/content/pages'
 import { sectors } from '@/content/sectors'
 import { services } from '@/content/services'
+import { breadcrumbLd, serviceLd } from '@/lib/jsonld'
+import { buildMetadata, siteUrl } from '@/lib/seo'
 
 export const dynamicParams = false
 
@@ -24,7 +27,9 @@ const find = async (params: Props['params']) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await find(params)
-  return service ? { title: service.title, description: service.summary } : {}
+  if (!service) return {}
+
+  return buildMetadata({ title: service.title, description: service.summary, path: `/services/${service.slug}` })
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -40,6 +45,16 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={serviceLd(service, siteUrl())} />
+      <JsonLd
+        data={breadcrumbLd(
+          [
+            { name: copy.title, path: '/services' },
+            { name: service.title, path: `/services/${service.slug}` },
+          ],
+          siteUrl(),
+        )}
+      />
       <PageHeader title={service.title} lead={service.summary}>
         <p className="mt-5 max-w-[62ch] text-ink-muted">{service.intro}</p>
         <div className="mt-8 flex flex-col sm:flex-row">

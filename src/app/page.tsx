@@ -9,9 +9,13 @@ import { WhyUs } from '@/components/sections/why-us'
 import { Section } from '@/components/ui/section'
 import { about } from '@/content/about'
 import { home } from '@/content/home'
+import { pages } from '@/content/pages'
 import { projects } from '@/content/projects'
 import { sectors } from '@/content/sectors'
 import { services } from '@/content/services'
+import { buildMetadata } from '@/lib/seo'
+
+export const metadata = buildMetadata({ title: pages.home.title, description: home.heroLead, path: '/' })
 
 export default function HomePage() {
   return (

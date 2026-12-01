@@ -1,10 +1,14 @@
-import type { Metadata } from 'next'
 import { ContactForm } from '@/components/forms/contact-form'
 import { ContactChannels, SocialLinks } from '@/components/layout/contact-channels'
 import { PageHeader } from '@/components/ui/page-header'
 import { pages } from '@/content/pages'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Contact' }
+export const metadata = buildMetadata({
+  title: 'Contact',
+  description: pages.contact.description,
+  path: '/contact',
+})
 
 export default function ContactPage() {
   const copy = pages.contact

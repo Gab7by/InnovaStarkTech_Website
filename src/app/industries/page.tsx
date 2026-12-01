@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SectorArt } from '@/components/illustrations/sector-art'
 import { CtaBand } from '@/components/sections/cta-band'
@@ -7,8 +6,13 @@ import { Section } from '@/components/ui/section'
 import { pages } from '@/content/pages'
 import { sectors } from '@/content/sectors'
 import { services } from '@/content/services'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Industries' }
+export const metadata = buildMetadata({
+  title: 'Industries',
+  description: pages.industries.description,
+  path: '/industries',
+})
 
 export default function IndustriesPage() {
   const copy = pages.industries

@@ -1,11 +1,15 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CtaBand } from '@/components/sections/cta-band'
 import { PageHeader } from '@/components/ui/page-header'
 import { pages } from '@/content/pages'
 import { services } from '@/content/services'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Services' }
+export const metadata = buildMetadata({
+  title: 'Services',
+  description: pages.services.description,
+  path: '/services',
+})
 
 export default function ServicesPage() {
   return (

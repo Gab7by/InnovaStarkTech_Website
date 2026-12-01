@@ -1,15 +1,17 @@
-import type { Metadata } from 'next'
 import { CtaBand } from '@/components/sections/cta-band'
 import { ProjectList } from '@/components/sections/project-list'
 import { PageHeader } from '@/components/ui/page-header'
 import { pages } from '@/content/pages'
 import { projects } from '@/content/projects'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: 'Projects',
+  description: pages.projects.description,
+  path: '/projects',
   // An empty list is not worth indexing.
-  robots: projects.length > 0 ? undefined : { index: false },
-}
+  noindex: projects.length === 0,
+})
 
 export default function ProjectsPage() {
   return (

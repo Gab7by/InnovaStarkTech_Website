@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import { CtaBand } from '@/components/sections/cta-band'
 import { Direction } from '@/components/sections/direction'
 import { WhyUs } from '@/components/sections/why-us'
@@ -6,8 +5,13 @@ import { PageHeader } from '@/components/ui/page-header'
 import { Section } from '@/components/ui/section'
 import { about } from '@/content/about'
 import { pages } from '@/content/pages'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'About' }
+export const metadata = buildMetadata({
+  title: 'About',
+  description: pages.about.description,
+  path: '/about',
+})
 
 export default function AboutPage() {
   const copy = pages.about

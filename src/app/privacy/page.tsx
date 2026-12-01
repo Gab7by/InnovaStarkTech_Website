@@ -1,12 +1,17 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { PageHeader } from '@/components/ui/page-header'
 import { Pending } from '@/components/ui/pending'
+import { pages } from '@/content/pages'
 import { site } from '@/content/site'
+import { buildMetadata } from '@/lib/seo'
 
 // Drafted wording. A qualified person must review it before launch (docs/content-approval.md).
-export const metadata: Metadata = { title: 'Privacy' }
+export const metadata = buildMetadata({
+  title: 'Privacy',
+  description: pages.privacy.description,
+  path: '/privacy',
+})
 
 function Part({ title, children }: { title: string; children: ReactNode }) {
   return (

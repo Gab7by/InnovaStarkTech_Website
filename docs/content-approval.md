@@ -17,26 +17,32 @@ Change wording in `src/content/`, then run `node scripts/content-approval.mjs`.
 
 ## Page titles and openings
 
+- [ ] home: InnovaStark Technologies: software that solves real problems
+- [ ] about: Who InnovaStark Technologies is, why it exists and how it approaches a problem.
 - [ ] about: About InnovaStark Technologies
 - [ ] about: Our story
 - [ ] about: Our philosophy
 - [ ] about: Mission and vision
 - [ ] about: Our values
 - [ ] about: How we approach a problem
+- [ ] services: Custom software, data analytics, HealthTech, AgriTech, EdTech and digital solutions for small businesses.
 - [ ] services: Services
 - [ ] services: Six ways we help organisations solve real problems.
 - [ ] services: Problems we solve
 - [ ] services: What you gain
 - [ ] services: Sectors this serves
 - [ ] services: Talk to us about this
+- [ ] industries: The software we can build for healthcare, education, agriculture and small businesses in Ghana.
 - [ ] industries: Industries we serve
 - [ ] industries: Healthcare, education, agriculture and small businesses: the areas where we see everyday problems that good software can ease.
 - [ ] industries: What we can build
 - [ ] industries: Related services
+- [ ] projects: Software products built and launched by InnovaStark Technologies.
 - [ ] projects: Our products
 - [ ] projects: Software we have built and launched.
 - [ ] projects: Our launched products will appear here soon.
 - [ ] projects: Tell us about your project
+- [ ] contact: Book a consultation, ask about a project or propose a partnership with InnovaStark Technologies.
 - [ ] contact: Contact us
 - [ ] contact: Tell us about the problem you want solved, or propose a partnership.
 - [ ] contact: Send enquiry
@@ -50,6 +56,7 @@ Change wording in `src/content/`, then run `node scripts/content-approval.mjs`.
 - [ ] contact: Other ways to reach us
 - [ ] contact: Partnerships
 - [ ] contact: Working in health, education, agriculture or small business support? Choose Partnership as the topic and tell us what you have in mind.
+- [ ] privacy: How InnovaStark Technologies handles personal information sent through this website.
 - [ ] notFound: We could not find that page
 - [ ] notFound: The address may be mistyped, or the page may have moved.
 - [ ] error: Something went wrong

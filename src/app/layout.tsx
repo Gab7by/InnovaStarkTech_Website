@@ -3,6 +3,10 @@ import { Source_Sans_3, Unbounded } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
+import { JsonLd } from '@/components/ui/json-ld'
+import { site } from '@/content/site'
+import { organizationLd } from '@/lib/jsonld'
+import { SITE_NAME, siteUrl } from '@/lib/seo'
 import './globals.css'
 
 // latin-ext carries the Ghanaian-language letters (ɛ ɔ ŋ ɖ ƒ ɣ ʋ) and the cedi sign.
@@ -18,7 +22,8 @@ const sourceSans = Source_Sans_3({
 })
 
 export const metadata: Metadata = {
-  title: 'InnovaStark Technologies',
+  metadataBase: new URL(siteUrl()),
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -31,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
+        <JsonLd data={organizationLd({ ...site, url: process.env.SITE_URL ? siteUrl() : undefined })} />
         <Header />
         <main id="main">{children}</main>
         <Footer />
