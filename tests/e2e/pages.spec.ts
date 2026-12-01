@@ -3,9 +3,7 @@ import { expect, test } from '@playwright/test'
 import { sectors } from '../../src/content/sectors'
 import { services } from '../../src/content/services'
 
-const routes = ['/about', '/services', '/industries', '/projects', '/contact', ...services.map((service) => `/services/${service.slug}`)]
-// Linked from every page but built in a later task.
-const notBuiltYet = ['/privacy']
+const routes = ['/about', '/services', '/industries', '/projects', '/contact', '/privacy', ...services.map((service) => `/services/${service.slug}`)]
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
@@ -55,7 +53,22 @@ test('every internal link resolves', async ({ page, request }) => {
     }
   }
   expect(links.size).toBeGreaterThan(8)
-  for (const link of [...links].filter((link) => !notBuiltYet.includes(link))) {
+  for (const link of links) {
     expect((await request.get(link)).status(), link).toBeLessThan(400)
   }
+})
+
+test('the privacy notice covers what Act 843 asks for', async ({ page }) => {
+  await page.goto('/privacy')
+  await expect(page.locator('main h2')).toHaveText([
+    'Who we are',
+    'What we collect',
+    'Why we use it',
+    'Who processes it',
+    'Transfers outside Ghana',
+    'How long we keep it',
+    'Your rights',
+    'Complaints',
+  ])
+  await expect(page.getByRole('main')).toContainText('Data Protection Act, 2012 (Act 843)')
 })
