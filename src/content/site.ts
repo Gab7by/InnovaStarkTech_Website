@@ -4,7 +4,6 @@ import type { Site } from './types'
 export const site: Site = {
   name: 'InnovaStark Technologies',
   socials: [],
-  // The client's artwork, with only the empty canvas trimmed. It sits on a light plate
-  // because its navy and black parts disappear on the navy pages.
-  logo: { src: '/brand/logo-colour-trimmed.svg', width: 1081, height: 497, plate: true },
+  // The client approved this light version for the navy pages. See scripts/build-logo.mjs.
+  logo: { src: '/brand/logo-reversed.svg', width: 1081, height: 497 },
 }

@@ -8,6 +8,6 @@ export type Site = {
   whatsapp?: string
   address?: string
   socials: { label: string; href: `https://${string}` }[]
-  logo?: { src: string; width: number; height: number; plate?: boolean }
+  logo?: { src: string; width: number; height: number }
   controller?: { legalName: string; address?: string; dpcRegistration?: string; retention?: string }
 }
