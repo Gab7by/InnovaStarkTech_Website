@@ -33,6 +33,10 @@ Change wording in `src/content/`, then run `node scripts/content-approval.mjs`.
 - [ ] industries: Healthcare, education, agriculture and small businesses: the areas where we see everyday problems that good software can ease.
 - [ ] industries: What we can build
 - [ ] industries: Related services
+- [ ] projects: Our products
+- [ ] projects: Software we have built and launched.
+- [ ] projects: Our launched products will appear here soon.
+- [ ] projects: Tell us about your project
 - [ ] notFound: We could not find that page
 - [ ] notFound: The address may be mistyped, or the page may have moved.
 - [ ] error: Something went wrong

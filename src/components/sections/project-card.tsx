@@ -21,10 +21,13 @@ export function ProjectCard({
   project,
   priority,
   detailed,
+  heading: Heading = 'h3',
 }: {
   project: Project
   priority?: boolean
   detailed?: boolean
+  /** Match the page outline: `h2` when the card sits directly under the page heading. */
+  heading?: 'h2' | 'h3'
 }) {
   const [first, ...rest] = project.screenshots
   const sector = sectors.find((item) => item.id === project.sector)
@@ -44,7 +47,7 @@ export function ProjectCard({
         )}
       </div>
       <div className="min-w-0">
-        <h3 className="text-h3 break-words">{project.name}</h3>
+        <Heading className="font-sans text-h3 break-words">{project.name}</Heading>
         <p className="mt-2 text-small text-ink-subtle">
           {[sector?.name, project.year].filter(Boolean).join(', ')}
         </p>

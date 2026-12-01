@@ -22,6 +22,12 @@ export const pages = {
     solutions: 'What we can build',
     services: 'Related services',
   },
+  projects: {
+    title: 'Our products',
+    lead: 'Software we have built and launched.',
+    empty: 'Our launched products will appear here soon.',
+    emptyAction: 'Tell us about your project',
+  },
   notFound: {
     title: 'We could not find that page',
     lead: 'The address may be mistyped, or the page may have moved.',
