@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import { ButtonLink } from '@/components/ui/button-link'
+import { projects } from '@/content/projects'
 import { navItems } from '@/lib/nav'
 import { Logo } from './logo'
 import { MobileMenu } from './mobile-menu'
 
 export function Header() {
-  const items = navItems(0)
+  const items = navItems(projects.length)
 
   return (
     <header className="site-header sticky top-0 z-40">

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Pending } from '@/components/ui/pending'
+import { projects } from '@/content/projects'
+import { services } from '@/content/services'
 import { site } from '@/content/site'
 import { navItems } from '@/lib/nav'
 import { Logo } from './logo'
@@ -17,11 +19,11 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function Footer() {
-  const pages = [...navItems(0), { label: 'Contact', href: '/contact' }]
+  const pages = [...navItems(projects.length), { label: 'Contact', href: '/contact' }]
 
   return (
     <footer className="border-t border-line py-14">
-      <div className="container-page grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container-page grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.6fr_1.2fr_0.8fr]">
         <div>
           <Logo className="h-16" />
           <p className="mt-4 max-w-[32ch] text-ink-muted">We don&apos;t just build software. We solve real problems.</p>
@@ -32,6 +34,16 @@ export function Footer() {
             <li key={page.href}>
               <Link href={page.href} className={linkClass}>
                 {page.label}
+              </Link>
+            </li>
+          ))}
+        </Column>
+
+        <Column title="Services">
+          {services.map((service) => (
+            <li key={service.slug}>
+              <Link href={`/services/${service.slug}`} className={linkClass}>
+                {service.title}
               </Link>
             </li>
           ))}

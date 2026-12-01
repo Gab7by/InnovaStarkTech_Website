@@ -1,5 +1,6 @@
 import { Orbit } from '@/components/orbit/orbit'
 import { ButtonLink } from '@/components/ui/button-link'
+import { home } from '@/content/home'
 
 export function Hero() {
   return (
@@ -10,8 +11,7 @@ export function Hero() {
           <span className="block">We solve real problems.</span>
         </h1>
         <p className="mx-auto mt-6 max-w-[56ch] text-lead text-ink-muted">
-          Secure, scalable web and mobile software for healthcare, education, agriculture and small businesses in
-          Ghana.
+          {home.heroLead}
         </p>
         <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row">
           <ButtonLink href="/contact" variant="primary">
