@@ -106,6 +106,19 @@
   opacity: 0;
 }
 
+/* Page changes: a short settle, no fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 250ms var(--ease-out-soft) backwards;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    translate: 0 0.5rem;
+  }
+}
+
 /* Rows and products settle into place as they scroll into view, where supported. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

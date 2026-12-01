@@ -3,7 +3,7 @@ import { ButtonLink } from '@/components/ui/button-link'
 import { home } from '@/content/home'
 
 /** The closing invitation on the logo navy, with the orbit passing underneath. */
-export function CtaBand() {
+export function CtaBand({ href = '/contact' }: { href?: string }) {
   return (
     <section aria-labelledby="cta-title" className="overflow-hidden bg-navy pt-section">
       <div className="container-page text-center">
@@ -12,7 +12,7 @@ export function CtaBand() {
         </h2>
         <p className="mx-auto mt-4 max-w-[52ch] text-lead text-ink-muted">{home.ctaBody}</p>
         <div className="mt-8 flex flex-col sm:flex-row sm:justify-center">
-          <ButtonLink href="/contact" variant="primary">
+          <ButtonLink href={href} variant="primary">
             Book a consultation
           </ButtonLink>
         </div>

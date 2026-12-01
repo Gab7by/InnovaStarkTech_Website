@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { about } from '../src/content/about.ts'
 import { home } from '../src/content/home.ts'
+import { pages } from '../src/content/pages.ts'
 import { sectors } from '../src/content/sectors.ts'
 import { services } from '../src/content/services.ts'
 
@@ -17,6 +18,10 @@ const section = (title, lines) => `## ${title}\n\n${lines.map(box).join('\n')}\n
 
 const sections = [
   section('Homepage', [home.heroLead, ...Object.values(home.headings), home.ctaBody]),
+  section(
+    'Page titles and openings',
+    Object.entries(pages).flatMap(([page, copy]) => Object.values(copy).map((text) => `${page}: ${text}`)),
+  ),
   section('Values', about.values.map((v) => `${v.name}: ${v.detail}`)),
   section('Approach', about.approach.map((a) => `${a.name}: ${a.detail}`)),
   ...services.map((s) =>

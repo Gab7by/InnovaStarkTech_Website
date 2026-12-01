@@ -15,6 +15,30 @@ Change wording in `src/content/`, then run `node scripts/content-approval.mjs`.
 - [ ] Have a problem worth solving?
 - [ ] Tell us what is slowing your organisation down.
 
+## Page titles and openings
+
+- [ ] about: About InnovaStark Technologies
+- [ ] about: Our story
+- [ ] about: Our philosophy
+- [ ] about: Mission and vision
+- [ ] about: Our values
+- [ ] about: How we approach a problem
+- [ ] services: Services
+- [ ] services: Six ways we help organisations solve real problems.
+- [ ] services: Problems we solve
+- [ ] services: What you gain
+- [ ] services: Sectors this serves
+- [ ] services: Talk to us about this
+- [ ] industries: Industries we serve
+- [ ] industries: Healthcare, education, agriculture and small businesses: the areas where we see everyday problems that good software can ease.
+- [ ] industries: What we can build
+- [ ] industries: Related services
+- [ ] notFound: We could not find that page
+- [ ] notFound: The address may be mistyped, or the page may have moved.
+- [ ] error: Something went wrong
+- [ ] error: This page did not load. Try again, or come back in a moment.
+- [ ] error: Try again
+
 ## Values
 
 - [ ] Problem first: We start by understanding the problem and the people living with it, then choose the technology.

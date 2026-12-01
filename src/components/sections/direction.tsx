@@ -3,7 +3,7 @@ import { about } from '@/content/about'
 import { home } from '@/content/home'
 
 /** Mission and vision, word for word. */
-export function Direction() {
+export function Direction({ title = home.headings.direction }: { title?: string }) {
   const statements = [
     { name: 'Mission', text: about.mission },
     { name: 'Vision', text: about.vision },
@@ -12,7 +12,7 @@ export function Direction() {
   return (
     <Section labelledBy="direction-title">
       <h2 id="direction-title" className="text-h2">
-        {home.headings.direction}
+        {title}
       </h2>
       <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
         {statements.map((statement) => (
