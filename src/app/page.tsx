@@ -1,3 +1,5 @@
+import { Hero } from '@/components/sections/hero'
+
 export default function HomePage() {
-  return <main>InnovaStark Technologies</main>
+  return <Hero />
 }
