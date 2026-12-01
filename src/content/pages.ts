@@ -28,6 +28,22 @@ export const pages = {
     empty: 'Our launched products will appear here soon.',
     emptyAction: 'Tell us about your project',
   },
+  contact: {
+    title: 'Contact us',
+    lead: 'Tell us about the problem you want solved, or propose a partnership.',
+    send: 'Send enquiry',
+    sending: 'Sending…',
+    sent: 'Thank you. Your enquiry has been sent, and we will reply by email.',
+    invalid: 'Please check the highlighted fields.',
+    failed: 'Your enquiry was not sent. Try again, or use another way to contact us.',
+    limited: 'Too many enquiries from this connection. Wait ten minutes, or use another way to contact us.',
+    unconfigured: 'The form is not set up yet, so nothing was sent. Use another way to contact us.',
+    otherWays: 'See other ways to reach us',
+    reachTitle: 'Other ways to reach us',
+    partnershipTitle: 'Partnerships',
+    partnershipText:
+      'Working in health, education, agriculture or small business support? Choose Partnership as the topic and tell us what you have in mind.',
+  },
   notFound: {
     title: 'We could not find that page',
     lead: 'The address may be mistyped, or the page may have moved.',

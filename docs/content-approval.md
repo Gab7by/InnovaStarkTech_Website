@@ -37,6 +37,19 @@ Change wording in `src/content/`, then run `node scripts/content-approval.mjs`.
 - [ ] projects: Software we have built and launched.
 - [ ] projects: Our launched products will appear here soon.
 - [ ] projects: Tell us about your project
+- [ ] contact: Contact us
+- [ ] contact: Tell us about the problem you want solved, or propose a partnership.
+- [ ] contact: Send enquiry
+- [ ] contact: Sending…
+- [ ] contact: Thank you. Your enquiry has been sent, and we will reply by email.
+- [ ] contact: Please check the highlighted fields.
+- [ ] contact: Your enquiry was not sent. Try again, or use another way to contact us.
+- [ ] contact: Too many enquiries from this connection. Wait ten minutes, or use another way to contact us.
+- [ ] contact: The form is not set up yet, so nothing was sent. Use another way to contact us.
+- [ ] contact: See other ways to reach us
+- [ ] contact: Other ways to reach us
+- [ ] contact: Partnerships
+- [ ] contact: Working in health, education, agriculture or small business support? Choose Partnership as the topic and tell us what you have in mind.
 - [ ] notFound: We could not find that page
 - [ ] notFound: The address may be mistyped, or the page may have moved.
 - [ ] error: Something went wrong

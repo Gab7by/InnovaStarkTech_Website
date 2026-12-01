@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { Pending } from '@/components/ui/pending'
 import { projects } from '@/content/projects'
 import { services } from '@/content/services'
 import { site } from '@/content/site'
 import { navItems } from '@/lib/nav'
+import { ContactChannels, SocialLinks } from './contact-channels'
 import { Logo } from './logo'
 
 const linkClass = 'inline-flex min-h-11 items-center text-ink-muted hover:text-orange'
@@ -50,50 +50,11 @@ export function Footer() {
         </Column>
 
         <Column title="Contact">
-          <li>
-            {site.email ? (
-              <a href={`mailto:${site.email}`} className={linkClass}>
-                {site.email}
-              </a>
-            ) : (
-              <Pending label="public email" />
-            )}
-          </li>
-          <li>
-            {site.phone ? (
-              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className={linkClass}>
-                {site.phone}
-              </a>
-            ) : (
-              <Pending label="phone number" />
-            )}
-          </li>
-          <li>
-            {site.whatsapp ? (
-              <a href={`https://wa.me/${site.whatsapp}`} className={linkClass}>
-                WhatsApp
-              </a>
-            ) : (
-              <Pending label="WhatsApp number" />
-            )}
-          </li>
-          {site.address && <li className="py-2 text-ink-muted">{site.address}</li>}
+          <ContactChannels />
         </Column>
 
         <Column title="Follow">
-          {site.socials.length > 0 ? (
-            site.socials.map((social) => (
-              <li key={social.href}>
-                <a href={social.href} className={linkClass}>
-                  {social.label}
-                </a>
-              </li>
-            ))
-          ) : (
-            <li>
-              <Pending label="social links" />
-            </li>
-          )}
+          <SocialLinks />
           <li>
             <Link href="/privacy" className={linkClass}>
               Privacy

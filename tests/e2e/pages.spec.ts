@@ -3,9 +3,9 @@ import { expect, test } from '@playwright/test'
 import { sectors } from '../../src/content/sectors'
 import { services } from '../../src/content/services'
 
-const routes = ['/about', '/services', '/industries', '/projects', ...services.map((service) => `/services/${service.slug}`)]
+const routes = ['/about', '/services', '/industries', '/projects', '/contact', ...services.map((service) => `/services/${service.slug}`)]
 // Linked from every page but built in a later task.
-const notBuiltYet = ['/contact', '/privacy']
+const notBuiltYet = ['/privacy']
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
