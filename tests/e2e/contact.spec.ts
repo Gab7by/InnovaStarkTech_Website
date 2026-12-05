@@ -99,6 +99,8 @@ test('shows server errors beside the field', async ({ page }) => {
 test('chooses the topic from the address, ignoring unknown ones', async ({ page }) => {
   await page.goto('/contact?topic=agritech')
   await expect(page.getByLabel('Topic')).toHaveValue('agritech')
+  await page.goto('/contact?topic=clinislab-demo')
+  await expect(page.getByLabel('Topic')).toHaveValue('clinislab-demo')
   await page.goto('/contact?topic=nonsense')
   await expect(page.getByLabel('Topic')).toHaveValue('other')
   await page.goto('/services/healthtech')

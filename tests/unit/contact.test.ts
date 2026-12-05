@@ -38,8 +38,14 @@ function deps(result: { error: { message: string; name?: string } | null } = { e
 afterEach(() => vi.restoreAllMocks())
 
 describe('topics', () => {
-  test('are the six services, partnership and other', () => {
-    expect([...topics]).toEqual([...services.map((s) => s.slug), 'partnership', 'other'])
+  test('are the six services, the ClinisLab demo, partnership and other', () => {
+    expect([...topics]).toEqual([...services.map((s) => s.slug), 'clinislab-demo', 'partnership', 'other'])
+  })
+
+  test('accept a ClinisLab demo request and name it in the email subject', () => {
+    const input = contactSchema.parse({ ...valid, topic: 'clinislab-demo' })
+    expect(input.topic).toBe('clinislab-demo')
+    expect(buildMail(input, env).subject).toContain('ClinisLab demo')
   })
 })
 
