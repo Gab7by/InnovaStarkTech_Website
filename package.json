@@ -14,7 +14,11 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "lhci": "node scripts/lhci.mjs"
+    "lhci": "node scripts/lhci.mjs",
+    "capture": "node scripts/capture-screenshots.mjs",
+    "images": "node scripts/optimise-images.mjs",
+    "images:check": "node scripts/optimise-images.mjs --check",
+    "content:approval": "node --import ./scripts/register-assets.mjs scripts/content-approval.mjs"
   },
   "dependencies": {
     "@vercel/firewall": "1.2.6",
@@ -39,6 +43,7 @@
     "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.14.0",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "topojson-client": "3.1.0",
     "typescript": "6.0.3",
