@@ -39,7 +39,11 @@ export function buildMetadata(
   }
 }
 
-export function sitemapEntries(projectCount: number, base: string): MetadataRoute.Sitemap {
+export function sitemapEntries(
+  projectCount: number,
+  base: string,
+  projectSlugs: string[] = [],
+): MetadataRoute.Sitemap {
   const paths = [
     '/',
     '/about',
@@ -47,6 +51,7 @@ export function sitemapEntries(projectCount: number, base: string): MetadataRout
     ...services.map((service) => `/services/${service.slug}`),
     '/industries',
     ...(projectCount > 0 ? ['/projects'] : []),
+    ...projectSlugs.map((slug) => `/projects/${slug}`),
     '/contact',
     '/privacy',
   ]
