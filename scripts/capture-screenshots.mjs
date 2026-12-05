@@ -1,4 +1,4 @@
-/* global document -- used inside page.evaluate, which runs in the browser */
+/* global document, window -- used inside page.evaluate, which runs in the browser */
 // Captures public screenshots of a project's live site into .captures/<slug>/ (git-ignored).
 //   npm run capture -- miss-betty-imports
 // Rules: logged-out public pages only, nothing is clicked or submitted, no cookies or storage are
@@ -34,6 +34,11 @@ for (const target of targets[slug]) {
   if (!response || response.status() >= 400) console.warn(`  ! ${target.url} answered ${response?.status()}`)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(1500)
+  if (target.scrollY) {
+    // Past a seasonal banner, so the picture stays accurate for longer.
+    await page.evaluate((y) => window.scrollTo(0, y), target.scrollY)
+    await page.waitForTimeout(800)
+  }
 
   const file = new URL(`${target.name}.png`, outDir)
   await page.screenshot({ path: file.pathname.slice(1).replaceAll('%20', ' ') })

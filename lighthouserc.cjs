@@ -6,7 +6,7 @@ module.exports = {
     collect: {
       startServerCommand: 'npm run start -- -p 3300',
       startServerReadyPattern: 'Ready in',
-      url: [`${origin}/`, `${origin}/services`, `${origin}/contact`],
+      url: [`${origin}/`, `${origin}/services`, `${origin}/contact`, `${origin}/projects`, `${origin}/projects/clinislab`],
       numberOfRuns: 3,
     },
     assert: {

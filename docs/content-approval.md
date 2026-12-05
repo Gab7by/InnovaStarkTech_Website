@@ -205,6 +205,106 @@ Change wording in `src/content/`, then run `npm run content:approval`.
 - [ ] Solution: Websites and online ordering
 - [ ] Solution: Customer follow-up and messaging
 
+## Project: ClinisLab
+
+- [ ] Laboratory management software for diagnostic labs in Ghana, with one monthly fee per lab and a 30-day free trial.
+- [ ] ClinisLab is a laboratory management system built by InnovaStark Technologies. It takes a lab from set-up through patient registration, billing, specimens, results and reports, so records are kept in one place and can be checked.
+- [ ] Problem: Paper registers and results copied by hand are hard to search, prices can differ from desk to desk, and a printed report is easy to alter.
+- [ ] Solution: One system for the whole lab: a guided set-up, price lists for each type of client, barcoded specimens, two-step result validation and PDF reports with a QR code that anyone can check.
+- [ ] Contribution: ClinisLab is designed, built and hosted by InnovaStark Technologies.
+- [ ] Feature: Guided set-up and a starter test catalogue
+- [ ] Feature: Patient registration and billing
+- [ ] Feature: Barcoded specimens and result validation
+- [ ] Feature: PDF reports with a QR code
+- [ ] Feature: Internal quality control
+- [ ] Feature: Reports and analytics
+- [ ] Group: Set-up and catalogue. Get a lab running quickly and keep its tests and prices in one place.
+- [ ] Group item: Guided set-up that takes a lab from its profile to activation
+- [ ] Group item: A starter catalogue of common tests
+- [ ] Group item: Reference ranges with versioning and critical limits
+- [ ] Group item: Panels and price lists for walk-in, corporate, referrer, NHIS and insurer clients
+- [ ] Group item: Import tests and prices from a spreadsheet
+- [ ] Group: Patients and billing. Register patients and bill every kind of client correctly.
+- [ ] Group item: Patient registration with duplicate warnings, Ghana Card and NHIS fields, and consent capture
+- [ ] Group item: Orders, invoices and receipts
+- [ ] Group item: Payment by cash, mobile money, card or part payment
+- [ ] Group item: 80 mm and A4 receipts and barcode labels
+- [ ] Group item: Referrers and client accounts with credit limits
+- [ ] Group item: Expenses, and profit and loss
+- [ ] Group: Specimens and results. Follow every specimen from collection to a validated result.
+- [ ] Group item: Barcoded specimens with chain of custody
+- [ ] Group item: Worklists and result entry with flags
+- [ ] Group item: Calculated results such as eGFR and LDL
+- [ ] Group item: Microbiology culture and sensitivity with an antibiogram
+- [ ] Group item: Two-step result validation
+- [ ] Group item: Send-outs to reference labs and home collection
+- [ ] Group: Reports and delivery. Give patients and doctors reports they can trust.
+- [ ] Group item: PDF reports with a QR code that anyone can check
+- [ ] Group item: Delivery by email, or a WhatsApp or SMS link protected by a PIN
+- [ ] Group item: A doctor portal for referring doctors
+- [ ] Group: Quality. Keep the lab working to its own standards.
+- [ ] Group item: Internal quality control with Westgard rules
+- [ ] Group item: Complaints, audits, risks and training records
+- [ ] Group: Operations. Run the day-to-day of the lab.
+- [ ] Group item: Reagent stock
+- [ ] Group item: Equipment and maintenance
+- [ ] Group item: Branches and collection centres
+- [ ] Group: Insight and integration. See how the lab is doing and connect it to other systems.
+- [ ] Group item: Reports and analytics with CSV export
+- [ ] Group item: Connections to analysers using ASTM or HL7
+- [ ] Group item: An API and webhooks
+- [ ] Step: Ask for a demo. Tell us about your lab and we will show you the system on a call.
+- [ ] Step: Set up your lab. The guided set-up takes you from the lab profile to activation.
+- [ ] Step: Activate and start your free trial. The 30-day free trial starts when you activate.
+- [ ] Pricing heading: Pricing
+- [ ] Pricing point: One monthly fee per lab
+- [ ] Pricing point: No setup fee
+- [ ] Pricing point: A 30-day free trial that starts when you activate
+- [ ] Pricing point: Priced in cedis
+- [ ] Pricing: Prices are given on request when you ask for a demo.
+- [ ] Records heading: Your lab's records
+- [ ] Records: Each lab's records are kept separate from every other lab at database level, using PostgreSQL row-level security
+- [ ] Records: All traffic uses HTTPS
+- [ ] Records: Individual accounts and roles, with two-factor sign-in
+- [ ] Records: A tamper-evident audit log
+
+## Project: The Menorah
+
+- [ ] An Android app that keeps members of Eagles Mountain International connected to the ministry through the week.
+- [ ] The Menorah is the ministry app of Eagles Mountain International in Ghana. Members read featured teachings, listen to sermons and recorded live sessions, join live podcasts as they happen, share testimonies, follow discipleship learning paths and give to support the ministry.
+- [ ] Problem: A church that meets weekly needs a way to stay in touch with its members between services and to share teachings, sermons and live sessions in one place.
+- [ ] Solution: One app where members can read, listen, take part in live audio sessions and give, with the ministry's contact details and social links close at hand.
+- [ ] Contribution: InnovaStark Technologies designed and developed the app, which is published on Google Play.
+- [ ] Feature: Featured teachings and devotionals
+- [ ] Feature: Sermons and recorded live sessions
+- [ ] Feature: Live podcasts: follow the conversation, send messages and images, reply and react
+- [ ] Feature: Request to join a live session as a speaker, when available
+- [ ] Feature: Testimonies
+- [ ] Feature: Discipleship learning paths
+- [ ] Feature: Giving to support the ministry
+- [ ] Feature: Messaging
+- [ ] Feature: A digital library and books
+- [ ] Feature: Ministry contact details and social links
+- [ ] Feature: Guest mode
+- [ ] Note: iOS version in preparation.
+
+## Project: Miss Betty Imports
+
+- [ ] An online shop for a Ghanaian importer, with pre-orders from China and payment by Mobile Money or card.
+- [ ] Miss Betty Imports sells quality imported goods in Ghana. We built the online shop where customers browse the catalogue by category, buy goods that are in stock or pre-order them from China, and pay with Mobile Money or card, with delivery across Ghana.
+- [ ] Problem: An importer needs customers to see what is in stock and to order goods that are still in China, without handling every request by message.
+- [ ] Solution: A shop that shows the catalogue by category in cedis, marks goods that are pre-orders, keeps a cart for each visitor, takes payment by Mobile Money or card and offers delivery across Ghana.
+- [ ] Contribution: InnovaStark Technologies designed and built the site.
+- [ ] Feature: Browse goods by category
+- [ ] Feature: Prices shown in Ghana cedis
+- [ ] Feature: Pre-order goods from China
+- [ ] Feature: Pay with Mobile Money or card
+- [ ] Feature: Delivery across Ghana
+- [ ] Feature: Shopping cart
+- [ ] Feature: Accounts with log in and sign up
+- [ ] Feature: WhatsApp chat button
+- [ ] Feature: Contact page, terms and privacy pages
+
 ## Legal
 
 - [ ] Privacy page reviewed by a person qualified to advise on the Data Protection Act, 2012 (Act 843)
