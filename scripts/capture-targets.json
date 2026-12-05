@@ -1,0 +1,10 @@
+{
+  "miss-betty-imports": [
+    { "name": "shop", "url": "https://missbettyimport.com/shop", "viewport": "desktop", "height": 590, "scrollY": 2330 },
+    { "name": "shop-mobile", "url": "https://missbettyimport.com/shop", "viewport": "mobile", "scrollY": 2600 }
+  ],
+  "clinislab": [
+    { "name": "website", "url": "https://clinislab.com/", "viewport": "desktop" },
+    { "name": "website-mobile", "url": "https://clinislab.com/", "viewport": "mobile" }
+  ]
+}

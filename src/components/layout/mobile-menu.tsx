@@ -50,6 +50,7 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
             <NavLink
               key={item.href}
               href={item.href}
+              excludes={item.excludes}
               onClick={close}
               className="flex min-h-14 items-center border-b border-line text-h3 decoration-2 underline-offset-8 aria-[current]:underline"
             >

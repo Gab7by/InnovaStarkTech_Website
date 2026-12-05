@@ -1,11 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useActionState, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { useActionState, useEffect, useRef, type ReactNode } from 'react'
 import { sendEnquiry } from '@/app/contact/actions'
 import { pages } from '@/content/pages'
 import { readValues, TRAP_FIELD } from '@/lib/contact/fields'
 import { topicOptions, topics, type Topic } from '@/lib/contact/topics'
+import { useInteractive } from '@/lib/use-interactive'
 import type { ContactState } from '@/lib/contact/submit'
 
 /** A dropped connection or a newly deployed site must not cost the visitor their message. */
@@ -16,16 +17,6 @@ async function sendOrKeep(previous: ContactState, form: FormData): Promise<Conta
     return { status: 'failed', values: readValues(form) }
   }
 }
-
-const never = () => () => {}
-
-/** False in the server's HTML and during hydration, true once the page is interactive. */
-const useInteractive = () =>
-  useSyncExternalStore(
-    never,
-    () => true,
-    () => false,
-  )
 
 const control =
   'mt-2 block min-h-12 w-full rounded-field border border-line-strong bg-surface-2 px-3 py-2 text-ink aria-invalid:border-error'

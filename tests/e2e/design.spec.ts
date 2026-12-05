@@ -1,3 +1,4 @@
+import { projectSlugs } from './projects-helper'
 import { expect, test } from '@playwright/test'
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } })
@@ -51,4 +52,21 @@ test('neighbouring sections on the same background share one gap, not two', asyn
   expect(await paddingTop('philosophy-title')).not.toBe('0px')
   expect(await paddingTop('direction-title')).not.toBe('0px')
   expect(await paddingTop('values-title')).toBe('0px')
+})
+
+test.describe('project pages', () => {
+  const slugs = projectSlugs()
+  test.skip(slugs.length === 0, 'no projects yet')
+
+  for (const slug of slugs) {
+    test(`the menu marks exactly one item on /projects/${slug}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 })
+      await page.goto(`/projects/${slug}`)
+      await expect(page.getByRole('banner').getByRole('navigation', { name: 'Main' }).locator('[aria-current]')).toHaveCount(1)
+
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.getByRole('button', { name: 'Menu' }).click()
+      await expect(page.getByRole('dialog', { name: 'Menu' }).locator('[aria-current]')).toHaveCount(1)
+    })
+  }
 })

@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, test } from 'vitest'
 import { FeaturedProjects } from '@/components/sections/featured-projects'
 import { ProjectCard } from '@/components/sections/project-card'
-import { fixtureProject } from '../fixtures/projects'
+import { fixtureProduct, fixtureProject } from '../fixtures/projects'
 
 const named = (name: string, featured?: boolean) => fixtureProject({ slug: name.toLowerCase(), name, featured })
 const render = (projects: ReturnType<typeof named>[]) => renderToStaticMarkup(<FeaturedProjects projects={projects} />)
@@ -33,7 +33,26 @@ describe('FeaturedProjects', () => {
   })
 })
 
+describe('FeaturedProjects and the flagship', () => {
+  test('leave the flagship to its own section', () => {
+    const html = render([fixtureProduct({ featured: true }), named('Alpha', true)])
+    expect(html).toContain('Alpha')
+    expect(html).not.toContain('Fixture Lab')
+  })
+
+  test('render nothing when only the flagship exists', () => {
+    expect(render([fixtureProduct()])).toBe('')
+  })
+})
+
 describe('ProjectCard', () => {
+  test('shows its category and a link to its own page', () => {
+    const html = renderToStaticMarkup(<ProjectCard project={fixtureProject()} />)
+    expect(html).toContain('Web Applications')
+    expect(html).toContain('href="/projects/fixture-one"')
+    expect(html).toContain('View project')
+  })
+
   test('is one article, with a name that can wrap', () => {
     const html = renderToStaticMarkup(<ProjectCard project={fixtureProject()} />)
     expect(html.match(/<article/g)).toHaveLength(1)

@@ -1,8 +1,11 @@
 import Link from 'next/link'
 import { pages } from '@/content/pages'
 import type { Project } from '@/content/types'
-import { ProjectCard } from './project-card'
+import { flagshipOf, gridProjects } from '@/lib/projects'
+import { LeadProject } from './lead-project'
+import { ProjectBrowser } from './project-browser'
 
+/** The Projects page body: the flagship product first, then everything else with filters. */
 export function ProjectList({ projects }: { projects: Project[] }) {
   if (projects.length === 0) {
     return (
@@ -15,11 +18,22 @@ export function ProjectList({ projects }: { projects: Project[] }) {
     )
   }
 
+  const flagship = flagshipOf(projects)
+  const others = gridProjects(projects)
+
   return (
-    <div className="alternate flex flex-col gap-24">
-      {projects.map((project, index) => (
-        <ProjectCard key={project.slug} project={project} heading="h2" priority={index === 0} detailed />
-      ))}
+    <div className="flex flex-col gap-20">
+      {flagship && <LeadProject project={flagship} />}
+      {others.length > 0 && (
+        <section aria-labelledby={flagship ? 'more-title' : undefined}>
+          {flagship && (
+            <h2 id="more-title" className="mb-10 text-h2">
+              {pages.projects.moreHeading}
+            </h2>
+          )}
+          <ProjectBrowser projects={others} heading={flagship ? 'h3' : 'h2'} />
+        </section>
+      )}
     </div>
   )
 }

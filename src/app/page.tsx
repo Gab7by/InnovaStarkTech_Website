@@ -5,6 +5,7 @@ import { Hero } from '@/components/sections/hero'
 import { Intro } from '@/components/sections/intro'
 import { SectorList } from '@/components/sections/sector-list'
 import { ServiceGrid } from '@/components/sections/service-grid'
+import { ProductFeature } from '@/components/sections/product-feature'
 import { WhyUs } from '@/components/sections/why-us'
 import { Section } from '@/components/ui/section'
 import { about } from '@/content/about'
@@ -13,11 +14,14 @@ import { pages } from '@/content/pages'
 import { projects } from '@/content/projects'
 import { sectors } from '@/content/sectors'
 import { services } from '@/content/services'
+import { flagshipOf } from '@/lib/projects'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({ title: pages.home.title, description: home.heroLead, path: '/' })
 
 export default function HomePage() {
+  const flagship = flagshipOf(projects)
+
   return (
     <>
       <Hero />
@@ -52,6 +56,7 @@ export default function HomePage() {
         </div>
       </Section>
 
+      {flagship && <ProductFeature project={flagship} />}
       <FeaturedProjects projects={projects} />
       <Direction />
       <CtaBand />

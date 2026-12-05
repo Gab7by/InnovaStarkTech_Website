@@ -23,6 +23,8 @@ mail settings with any text and set `CONTACT_TRANSPORT=fake`.
 | `npm test` | Unit tests |
 | `npm run test:e2e` | Browser tests and accessibility checks (first run: `npx playwright install chromium webkit`) |
 | `npm run lhci` | Speed, accessibility and search budgets |
+| `npm run capture -- <slug>` | Screenshot a project's public website into `.captures/` |
+| `npm run images` / `npm run images:check` | Make web-ready WebP from `.captures/`, or check published images' size |
 
 ## Change the content
 
@@ -33,13 +35,13 @@ All wording lives in `src/content/`.
 | Services, sectors, mission, values | `services.ts`, `sectors.ts`, `about.ts` |
 | Page titles and messages | `pages.ts`, `home.ts` |
 | Email, phone, WhatsApp, address, social links, legal details | `site.ts` |
-| Products | `projects.ts` (see `src/content/images/projects/README.md`) |
+| Products | `projects.ts` (see `src/content/images/projects/README.md`); wording rules in `docs/claims-checklist.md` |
 | Logo | Replace `public/brand/logo-colour.svg`, then run `node scripts/build-logo.mjs` |
 
 Leave an unknown detail out. Preview builds mark it "Pending"; the live site omits it.
 
 Drafted wording is listed in `docs/content-approval.md`. After editing, regenerate the list with
-`node scripts/content-approval.mjs`; ticks survive for unchanged lines.
+`npm run content:approval`; ticks survive for unchanged lines.
 
 ## Settings
 

@@ -5,6 +5,7 @@ import { services } from '@/content/services'
 import { site } from '@/content/site'
 import { isProduction } from '@/lib/env'
 import { navItems } from '@/lib/nav'
+import { navFlagship } from '@/lib/projects'
 import { ContactChannels, SocialLinks } from './contact-channels'
 import { Logo } from './logo'
 
@@ -20,7 +21,7 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function Footer() {
-  const pages = [...navItems(projects.length), { label: 'Contact', href: '/contact' }]
+  const pages = [...navItems(projects.length, navFlagship(projects)), { label: 'Contact', href: '/contact' }]
 
   return (
     <footer className="border-t border-line py-14">

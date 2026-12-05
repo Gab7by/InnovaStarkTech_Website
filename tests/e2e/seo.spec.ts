@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { services } from '../../src/content/services'
+import { projectSlugs } from './projects-helper'
 
 const routes = [
   '/',
@@ -8,6 +9,7 @@ const routes = [
   ...services.map((service) => `/services/${service.slug}`),
   '/industries',
   '/projects',
+  ...projectSlugs().map((slug) => `/projects/${slug}`),
   '/contact',
   '/privacy',
 ]
@@ -50,6 +52,8 @@ test('a preview build asks search engines to stay away', async ({ page, request 
   expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /')
   const sitemap = await (await request.get('/sitemap.xml')).text()
   expect(sitemap).toContain('/services/agritech')
-  expect(sitemap).not.toContain('/projects')
+  const slugs = projectSlugs()
+  if (slugs.length === 0) expect(sitemap).not.toContain('/projects')
+  for (const slug of slugs) expect(sitemap).toContain(`/projects/${slug}`)
   expect((await request.get('/icon.svg')).status()).toBe(200)
 })
