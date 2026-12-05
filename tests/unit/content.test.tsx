@@ -8,7 +8,7 @@ import { sectors } from '@/content/sectors'
 import { services } from '@/content/services'
 import type { Project, Service } from '@/content/types'
 import { validateContent } from '@/lib/validate-content'
-import { fixtureProject } from '../fixtures/projects'
+import { fixtureProduct, fixtureProject } from '../fixtures/projects'
 
 const real = { services, sectors, projects }
 const withProjects = (...list: Project[]) => validateContent({ services, sectors, projects: list })
@@ -89,6 +89,41 @@ describe('validateContent', () => {
     ['an example.com link', [fixtureProject({ links: [{ kind: 'visit', label: 'Visit', href: 'https://example.com' }] })], /placeholder/],
   ])('rejects %s', (_name, list, message) => {
     expect(withProjects(...list).join('\n')).toMatch(message)
+  })
+
+  test('accepts a complete product', () => {
+    expect(withProjects(fixtureProduct())).toEqual([])
+  })
+
+  const play = (href: string) =>
+    ({ kind: 'playstore', label: 'Get it', href }) as unknown as Project['links'][number]
+  const store = (href: string) =>
+    ({ kind: 'appstore', label: 'Get it', href }) as unknown as Project['links'][number]
+  const product = fixtureProduct().product!
+
+  test.each<[string, Project[], RegExp]>([
+    ['an unknown category', [fixtureProject({ categories: ['mining'] as never })], /unknown category "mining"/],
+    ['no category', [fixtureProject({ categories: [] as never })], /needs a category/],
+    ['a Play link on another host', [fixtureProject({ links: [play('https://play.google.com.evil.test/x')] })], /play\.google\.com/],
+    ['an App Store link with no address', [fixtureProject({ links: [store('')] })], /apps\.apple\.com/],
+    ['an App Store link on another host', [fixtureProject({ links: [store('https://example.org/app')] })], /apps\.apple\.com/],
+    ['no features', [fixtureProject({ features: [] as never })], /features/],
+    ['a blank feature', [fixtureProject({ features: ['Fine', '  '] })], /features/],
+    ['two flagships', [fixtureProduct(), fixtureProduct({ slug: 'second', flagship: true })], /one flagship/],
+    ['an unknown product topic', [fixtureProduct({ product: { ...product, topic: 'nope' as never } })], /unknown topic "nope"/],
+    [
+      'a group pointing at a missing screenshot',
+      [fixtureProduct({ product: { ...product, groups: [{ ...product.groups[0], shot: 4 }] } })],
+      /screenshot that does not exist/,
+    ],
+    ['a banned claim', [fixtureProduct({ slug: 'clinislab', summary: 'Trusted by many labs' })], /banned claim/],
+  ])('rejects %s', (_name, list, message) => {
+    expect(withProjects(...list).join('\n')).toMatch(message)
+  })
+
+  test('accepts a real Play Store link and a real App Store link', () => {
+    const links = [play('https://play.google.com/store/apps/details?id=x'), store('https://apps.apple.com/gh/app/x/id1')]
+    expect(withProjects(fixtureProject({ links: links as never }))).toEqual([])
   })
 
   test('rejects a duplicate service', () => {
