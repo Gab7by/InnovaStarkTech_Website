@@ -1,0 +1,240 @@
+@import 'tailwindcss' source(none);
+@source '../';
+
+@theme {
+  --color-*: initial;
+  --color-canvas: #05041A;
+  --color-surface-1: #0C0A29;
+  --color-surface-2: #141238;
+  --color-navy: #060056;
+  --color-ink: #F4F4FA;
+  --color-ink-muted: #BDBCD8;
+  --color-ink-subtle: #9493B8;
+  --color-orange: #FA8D0C;
+  --color-orange-hover: #FFA436;
+  --color-error: #FF9B9B;
+  --color-success: #5FD6A0;
+  --color-line: #26244C;
+  --color-line-strong: #6E6CA3;
+
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-h3: clamp(1.25rem, 1.18rem + 0.3vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--font-weight: 700;
+  --text-h2: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  --text-h2--line-height: 1.18;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 500;
+  --text-display: clamp(1.875rem, 1.1rem + 3.3vw, 3.5rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+
+  --spacing-section: clamp(4rem, 8vw, 8rem);
+  --radius-field: 8px;
+  --radius-card: 16px;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-source), system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-source), system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* The parts the browser draws take the brand's colours too. */
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-canvas);
+  }
+
+  html {
+    scrollbar-color: var(--color-line-strong) var(--color-canvas);
+    caret-color: var(--color-orange);
+    accent-color: var(--color-orange);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(1200px + 4rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--color-line-strong);
+
+  &:hover {
+    color: var(--color-orange);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Two sections on the same background share the space between them. */
+section[data-tone='canvas'] + section[data-tone='canvas'] {
+  padding-top: 0;
+}
+
+/* Orbit: the finished drawing is the default. Motion is added only when it is welcome. */
+.orbit-comet {
+  opacity: 0;
+}
+
+/* Page changes: a short settle, no fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 250ms var(--ease-out-soft) backwards;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    translate: 0 0.5rem;
+  }
+}
+
+/* Rows and products settle into place as they scroll into view, where supported. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation-name: reveal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* Movement only: fading would leave text near the fold unreadable until the visitor scrolls. */
+@keyframes reveal {
+  from {
+    translate: 0 1.5rem;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* Featured products swap sides on wide screens. */
+@media (width >= 64rem) {
+  .alternate > :nth-child(even) > :first-child {
+    order: 2;
+  }
+}
+
+/* Header: solid by default; clear at the top and frosted after scrolling where supported. */
+.site-header {
+  background-color: var(--color-canvas);
+  border-bottom: 1px solid var(--color-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-draw {
+    stroke-dasharray: 1;
+    animation: orbit-draw 1.8s var(--ease-out-soft) both;
+  }
+
+  .orbit-draw-late {
+    animation-delay: 0.7s;
+  }
+
+  .orbit-comet {
+    stroke-dasharray: 0.04 1.04;
+    animation: orbit-comet 2.2s ease-in-out 2.2s both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation-name: header-settle;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 6rem;
+    }
+  }
+}
+
+@keyframes orbit-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes orbit-comet {
+  0% {
+    stroke-dashoffset: 0.04;
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+@keyframes header-settle {
+  from {
+    background-color: transparent;
+    border-bottom-color: transparent;
+  }
+  to {
+    background-color: color-mix(in srgb, var(--color-canvas) 82%, transparent);
+    border-bottom-color: var(--color-line);
+    backdrop-filter: blur(16px);
+  }
+}

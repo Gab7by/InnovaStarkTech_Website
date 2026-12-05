@@ -1,0 +1,20 @@
+# dependencies and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# environment
+.env*
+!.env.example
+.vercel/
+
+# tool output
+.playwright-mcp/
+.superpowers/
+.taste-skill/
+.impeccable/
+test-results/
+playwright-report/
+.lighthouseci/
