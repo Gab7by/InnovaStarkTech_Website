@@ -1,7 +1,7 @@
 # Content approval
 
 This wording was drafted for the website and is not the company's own. Tick each line once approved.
-Change wording in `src/content/`, then run `node scripts/content-approval.mjs`.
+Change wording in `src/content/`, then run `npm run content:approval`.
 
 ## Homepage
 
@@ -14,6 +14,18 @@ Change wording in `src/content/`, then run `node scripts/content-approval.mjs`.
 - [ ] Where we're headed
 - [ ] Have a problem worth solving?
 - [ ] Tell us what is slowing your organisation down.
+- [ ] See what we can build
+
+## Homepage product section
+
+- [ ] Run your lab on records you can trust.
+- [ ] ClinisLab is our laboratory management software for diagnostic labs in Ghana: one monthly fee per lab, priced in cedis, with a 30-day free trial.
+- [ ] Set up a lab with a guided checklist
+- [ ] Register patients and bill walk-in, corporate and insurer clients
+- [ ] Track barcoded specimens from collection to result
+- [ ] Issue PDF reports that can be checked with a QR code
+- [ ] Request a demo
+- [ ] See what it does
 
 ## Page titles and openings
 
@@ -33,6 +45,7 @@ Change wording in `src/content/`, then run `node scripts/content-approval.mjs`.
 - [ ] services: Sectors this serves
 - [ ] services: Talk to us about this
 - [ ] services: See how we help
+- [ ] services: Built with this service
 - [ ] industries: The software we can build for healthcare, education, agriculture and small businesses in Ghana.
 - [ ] industries: Industries we serve
 - [ ] industries: Healthcare, education, agriculture and small businesses: the areas where we see everyday problems that good software can ease.
@@ -43,6 +56,32 @@ Change wording in `src/content/`, then run `node scripts/content-approval.mjs`.
 - [ ] projects: Software we have built and launched.
 - [ ] projects: Our launched products will appear here soon.
 - [ ] projects: Tell us about your project
+- [ ] projects: More of our work
+- [ ] projects: More on the way
+- [ ] projects: New projects appear here as they launch. Have something you need built? Tell us about it.
+- [ ] projects: Start a conversation
+- [ ] projects: Filter by category
+- [ ] projects: All
+- [ ] projects: View project
+- [ ] projects: Our product
+- [ ] projects: Built for a client
+- [ ] project: The problem
+- [ ] project: What we built
+- [ ] project: Key features
+- [ ] project: Screens
+- [ ] project: Built with
+- [ ] project: Categories
+- [ ] project: Related services
+- [ ] project: (opens in a new tab)
+- [ ] product: What a lab can do
+- [ ] product: See it
+- [ ] product: Getting started
+- [ ] product: Request a demo
+- [ ] product: Contact sales
+- [ ] product: Get started
+- [ ] product: Explore
+- [ ] product: See it working in your lab
+- [ ] product: Book a demo and we will show you the system, or ask us anything about it.
 - [ ] contact: Book a consultation, ask about a project or propose a partnership with InnovaStark Technologies.
 - [ ] contact: Contact us
 - [ ] contact: Tell us about the problem you want solved, or propose a partnership.

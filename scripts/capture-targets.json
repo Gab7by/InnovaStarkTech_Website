@@ -1,0 +1,13 @@
+{
+  "miss-betty-imports": [
+    { "name": "home", "url": "https://missbettyimport.com/", "viewport": "desktop" },
+    { "name": "shop", "url": "https://missbettyimport.com/shop", "viewport": "desktop" },
+    { "name": "product", "url": "https://missbettyimport.com/shop/909-kids-crown-hair-ribbon-10pcs", "viewport": "desktop" },
+    { "name": "home-mobile", "url": "https://missbettyimport.com/", "viewport": "mobile" },
+    { "name": "shop-mobile", "url": "https://missbettyimport.com/shop", "viewport": "mobile" }
+  ],
+  "clinislab": [
+    { "name": "website", "url": "https://clinislab.com/", "viewport": "desktop" },
+    { "name": "website-mobile", "url": "https://clinislab.com/", "viewport": "mobile" }
+  ]
+}
