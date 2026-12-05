@@ -2,9 +2,9 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { about } from '../../src/content/about'
 import { home } from '../../src/content/home'
-import { projects } from '../../src/content/projects'
 import { sectors } from '../../src/content/sectors'
 import { services } from '../../src/content/services'
+import { flagshipSlug, gridCount } from './projects-helper'
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
@@ -17,7 +17,8 @@ test('shows the sections in the approved order', async ({ page }) => {
     headings.services,
     headings.sectors,
     headings.why,
-    ...(projects.length > 0 ? [headings.projects] : []),
+    ...(flagshipSlug() ? [home.product.heading] : []),
+    ...(gridCount() > 0 ? [headings.projects] : []),
     headings.direction,
     headings.cta,
   ])

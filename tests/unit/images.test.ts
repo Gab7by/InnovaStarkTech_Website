@@ -3,7 +3,7 @@ import { extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, test } from 'vitest'
 import { projects } from '@/content/projects'
-import { projectSlugs } from '../e2e/projects-helper'
+import { flagshipSlug, gridCount, projectSlugs } from '../e2e/projects-helper'
 import pixel from '../fixtures/pixel.webp'
 
 const imagesDir = fileURLToPath(new URL('../../src/content/images/projects', import.meta.url))
@@ -50,5 +50,10 @@ describe('project images', () => {
 describe('projectSlugs', () => {
   test('matches the real list', () => {
     expect(projectSlugs()).toEqual(projects.map((project) => project.slug))
+  })
+
+  test('finds the flagship and the grid size like the real list', () => {
+    expect(flagshipSlug()).toBe(projects.find((project) => project.flagship)?.slug)
+    expect(gridCount()).toBe(projects.filter((project) => !project.flagship).length)
   })
 })

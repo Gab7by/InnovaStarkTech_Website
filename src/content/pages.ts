@@ -21,6 +21,7 @@ export const pages = {
     sectors: 'Sectors this serves',
     cta: 'Talk to us about this',
     rowAction: 'See how we help',
+    builtWith: 'Built with this service',
   },
   industries: {
     description: 'The software we can build for healthcare, education, agriculture and small businesses in Ghana.',

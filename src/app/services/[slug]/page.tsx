@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/ui/json-ld'
 import { PageHeader } from '@/components/ui/page-header'
 import { Section } from '@/components/ui/section'
 import { pages } from '@/content/pages'
+import { projects } from '@/content/projects'
 import { sectors } from '@/content/sectors'
 import { services } from '@/content/services'
 import { breadcrumbLd, serviceLd } from '@/lib/jsonld'
@@ -38,6 +39,7 @@ export default async function ServicePage({ params }: Props) {
 
   const copy = pages.services
   const contact = `/contact?topic=${service.slug}`
+  const built = projects.filter((project) => project.services.includes(service.slug))
   const columns = [
     { id: 'problems', title: copy.problems, items: service.problems },
     { id: 'benefits', title: copy.benefits, items: service.benefits },
@@ -92,6 +94,21 @@ export default async function ServicePage({ params }: Props) {
               </li>
             ))}
         </ul>
+
+        {built.length > 0 && (
+          <>
+            <h2 className="mt-16 text-h3">{copy.builtWith}</h2>
+            <ul className="mt-3 flex flex-wrap gap-x-8">
+              {built.map((project) => (
+                <li key={project.slug}>
+                  <Link href={`/projects/${project.slug}`} className="text-link inline-flex min-h-11 items-center">
+                    {project.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </Section>
 
       <CtaBand href={contact} />
