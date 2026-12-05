@@ -16,17 +16,6 @@ Change wording in `src/content/`, then run `npm run content:approval`.
 - [ ] Tell us what is slowing your organisation down.
 - [ ] See what we can build
 
-## Homepage product section
-
-- [ ] Run your lab on records you can trust.
-- [ ] ClinisLab is our laboratory management software for diagnostic labs in Ghana: one monthly fee per lab, priced in cedis, with a 30-day free trial.
-- [ ] Set up a lab with a guided checklist
-- [ ] Register patients and bill walk-in, corporate and insurer clients
-- [ ] Track barcoded specimens from collection to result
-- [ ] Issue PDF reports that can be checked with a QR code
-- [ ] Request a demo
-- [ ] See what it does
-
 ## Page titles and openings
 
 - [ ] home: InnovaStark Technologies: software that solves real problems
@@ -73,15 +62,12 @@ Change wording in `src/content/`, then run `npm run content:approval`.
 - [ ] project: Categories
 - [ ] project: Related services
 - [ ] project: (opens in a new tab)
-- [ ] product: What a lab can do
 - [ ] product: See it
 - [ ] product: Getting started
 - [ ] product: Request a demo
 - [ ] product: Contact sales
 - [ ] product: Get started
 - [ ] product: Explore
-- [ ] product: See it working in your lab
-- [ ] product: Book a demo and we will show you the system, or ask us anything about it.
 - [ ] contact: Book a consultation, ask about a project or propose a partnership with InnovaStark Technologies.
 - [ ] contact: Contact us
 - [ ] contact: Tell us about the problem you want solved, or propose a partnership.
@@ -218,6 +204,15 @@ Change wording in `src/content/`, then run `npm run content:approval`.
 - [ ] Feature: PDF reports with a QR code
 - [ ] Feature: Internal quality control
 - [ ] Feature: Reports and analytics
+- [ ] Teaser heading: Run your lab on records you can trust.
+- [ ] Teaser: ClinisLab is our laboratory management software for diagnostic labs in Ghana, in three plans with a 30-day free trial and prices in cedis.
+- [ ] Teaser highlight: Set up a lab with a guided checklist
+- [ ] Teaser highlight: Register patients and bill walk-in, corporate and insurer clients
+- [ ] Teaser highlight: Track barcoded specimens from collection to result
+- [ ] Teaser highlight: Issue PDF reports that can be checked with a QR code
+- [ ] Capabilities heading: What a lab can do
+- [ ] Closing heading: See it working in your lab
+- [ ] Closing: Book a demo and we will show you the system, or ask us anything about it.
 - [ ] Group: Set-up and catalogue. Get a lab running quickly and keep its tests and prices in one place.
 - [ ] Group item: Guided set-up that takes a lab from its profile to activation
 - [ ] Group item: A starter catalogue of common tests
@@ -244,24 +239,27 @@ Change wording in `src/content/`, then run `npm run content:approval`.
 - [ ] Group item: A doctor portal for referring doctors
 - [ ] Group: Quality. Keep the lab working to its own standards.
 - [ ] Group item: Internal quality control with Westgard rules
-- [ ] Group item: Complaints, audits, risks and training records
+- [ ] Group item: Training and competency records
+- [ ] Group item: Complaints, audits, reviews and risks (Lab Standard and Lab Professional plans)
 - [ ] Group: Operations. Run the day-to-day of the lab.
 - [ ] Group item: Reagent stock
 - [ ] Group item: Equipment and maintenance
-- [ ] Group item: Branches and collection centres
 - [ ] Group: Insight and integration. See how the lab is doing and connect it to other systems.
 - [ ] Group item: Reports and analytics with CSV export
-- [ ] Group item: Connections to analysers using ASTM or HL7
-- [ ] Group item: An API and webhooks
+- [ ] Group item: Analyser connections using ASTM or HL7: two are included on Lab Professional, and on other plans each analyser is an add-on
+- [ ] Group item: An API and webhooks (Lab Professional plan)
 - [ ] Step: Ask for a demo. Tell us about your lab and we will show you the system on a call.
 - [ ] Step: Set up your lab. The guided set-up takes you from the lab profile to activation.
 - [ ] Step: Activate and start your free trial. The 30-day free trial starts when you activate.
 - [ ] Pricing heading: Pricing
-- [ ] Pricing point: One monthly fee per lab
+- [ ] Pricing point: Three plans: Lab Starter, Lab Standard and Lab Professional
+- [ ] Pricing point: One monthly fee per lab, or a yearly option
 - [ ] Pricing point: No setup fee
 - [ ] Pricing point: A 30-day free trial that starts when you activate
 - [ ] Pricing point: Priced in cedis
-- [ ] Pricing: Prices are given on request when you ask for a demo.
+- [ ] Pricing point: Some features depend on the plan
+- [ ] Pricing: Current plans and prices are on clinislab.com. Ask us which plan suits your lab when you request a demo.
+- [ ] Pricing link: See plans and prices on clinislab.com
 - [ ] Records heading: Your lab's records
 - [ ] Records: Each lab's records are kept separate from every other lab at database level, using PostgreSQL row-level security
 - [ ] Records: All traffic uses HTTPS

@@ -35,6 +35,15 @@ export function fixtureProduct(overrides: Partial<Project> = {}): Project {
     ld: 'SoftwareApplication',
     product: {
       topic: 'clinislab-demo',
+      teaser: {
+        heading: 'Fixture teaser heading',
+        lead: 'A fixture lead sentence.',
+        highlights: ['First highlight', 'Second highlight', 'Third highlight', 'Fourth highlight'],
+        primary: 'Request a demo',
+        secondary: 'See what it does',
+      },
+      capabilitiesHeading: 'What a lab can do',
+      closing: { heading: 'See it working in your lab', body: 'Book a demo and we will show you.' },
       groups: [
         { id: 'setup', title: 'Set-up', summary: 'Getting started.', items: ['Guided setup'], shot: 0 },
         { id: 'results', title: 'Results', summary: 'Working with results.', items: ['Result entry'] },
@@ -44,6 +53,7 @@ export function fixtureProduct(overrides: Partial<Project> = {}): Project {
         title: 'One monthly fee',
         points: ['One monthly fee per lab', 'No setup fee'],
         note: 'Amounts are given on request.',
+        link: { label: 'See plans on the product site', href: 'https://fixture.test/pricing' },
       },
       records: { title: 'Records', points: ['Records are kept separate for each lab'] },
     },

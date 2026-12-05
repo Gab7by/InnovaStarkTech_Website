@@ -16,7 +16,13 @@ Do not write:
 - Accreditation or compliance claims (ISO 15189, HIPAA, GDPR, "certified", "accredited").
 - "Never sold" or similar privacy promises. These need the signed data processing agreement.
 - Customer counts, "trusted by", or testimonials. None exist.
-- Any price. Prices are not published; say they are given on request.
+- Any price amount. clinislab.com publishes its plans and prices and they change, so link to
+  https://clinislab.com/pricing/ instead of copying them.
+- A feature that only some plans include, without its plan. clinislab.com's feature list says: the API
+  and webhooks are on Lab Professional; analyser connections are two on Lab Professional and add-ons
+  on other plans; complaints, audits, reviews and risks are on Lab Standard and Lab Professional. A
+  test (`unqualifiedPlanFeatures` in `src/lib/claims.ts`) rejects these without a plan named. Recheck
+  the pricing and features pages before each release, because plans change.
 - A demo video. It has not been recorded.
 - A "Sign in" link. Visitors are sent to request a demo.
 
@@ -44,5 +50,8 @@ Do not write:
 - ClinisLab's application is never captured by us. Screens from inside it come from the owner, on
   demo data only: no real patient names, Ghana Card or NHIS numbers, phone numbers, emails, or QR
   codes that open real reports.
-- The Menorah: no real people's names, photos or chat messages.
+- The Menorah: no real people's names, photos or chat messages. The discipleship screen was left out
+  because its avatar is a person's photo.
+- Miss Betty: crop above rows of goods that show other companies' brands. The seasonal lights and
+  chat mascot on the shop may still show; recapture with `npm run capture -- miss-betty-imports`.
 - Look at every image before it is added. Write the description (alt text) by hand.

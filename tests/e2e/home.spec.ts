@@ -11,13 +11,18 @@ test.use({ contextOptions: { reducedMotion: 'reduce' } })
 test('shows the sections in the approved order', async ({ page }) => {
   await page.goto('/')
   const { headings } = home
+  const flagship = flagshipSlug()
+  // The flagship's heading is its own words (see its product page), so read it from the section.
+  const productHeading = flagship
+    ? await page.locator(`section[aria-labelledby="${flagship}-title"] h2`).innerText()
+    : undefined
   await expect(page.locator('main h1')).toHaveCount(1)
   await expect(page.locator('main h2')).toHaveText([
     headings.intro,
     headings.services,
     headings.sectors,
     headings.why,
-    ...(flagshipSlug() ? [home.product.heading] : []),
+    ...(productHeading ? [productHeading] : []),
     ...(gridCount() > 0 ? [headings.projects] : []),
     headings.direction,
     headings.cta,

@@ -31,6 +31,12 @@ function projectLines(project: Project): string[] {
     ...(project.technologies ?? []).map((technology) => `Technology: ${technology}`),
     ...(product
       ? [
+          `Teaser heading: ${product.teaser.heading}`,
+          `Teaser: ${product.teaser.lead}`,
+          ...product.teaser.highlights.map((highlight) => `Teaser highlight: ${highlight}`),
+          `Capabilities heading: ${product.capabilitiesHeading}`,
+          `Closing heading: ${product.closing.heading}`,
+          `Closing: ${product.closing.body}`,
           ...product.groups.flatMap((group) => [
             `Group: ${group.title}. ${group.summary}`,
             ...group.items.map((item) => `Group item: ${item}`),
@@ -39,6 +45,7 @@ function projectLines(project: Project): string[] {
           `Pricing heading: ${product.pricing.title}`,
           ...product.pricing.points.map((point) => `Pricing point: ${point}`),
           `Pricing: ${product.pricing.note}`,
+          ...(product.pricing.link ? [`Pricing link: ${product.pricing.link.label}`] : []),
           `Records heading: ${product.records.title}`,
           ...product.records.points.map((point) => `Records: ${point}`),
         ]
@@ -50,10 +57,6 @@ function projectLines(project: Project): string[] {
 export function approvalSections({ home, pages, about, services, sectors, projects }: ApprovalContent): ApprovalSection[] {
   return [
     { title: 'Homepage', lines: [home.heroLead, ...Object.values(home.headings), home.ctaBody, home.sectorAction] },
-    {
-      title: 'Homepage product section',
-      lines: [home.product.heading, home.product.lead, ...home.product.highlights, home.product.primary, home.product.secondary],
-    },
     {
       title: 'Page titles and openings',
       lines: Object.entries(pages).flatMap(([page, copy]) => Object.values(copy).map((text) => `${page}: ${text}`)),

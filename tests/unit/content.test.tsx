@@ -117,6 +117,12 @@ describe('validateContent', () => {
       /screenshot that does not exist/,
     ],
     ['a banned claim', [fixtureProduct({ slug: 'clinislab', summary: 'Trusted by many labs' })], /banned claim/],
+    ['a flagship without a product page', [fixtureProject({ flagship: true })], /needs a product page/],
+    [
+      'a product group naming an API without its plan',
+      [fixtureProduct({ slug: 'clinislab', product: { ...product, groups: [{ ...product.groups[0], items: ['An API and webhooks'] }] } })],
+      /plan/,
+    ],
   ])('rejects %s', (_name, list, message) => {
     expect(withProjects(...list).join('\n')).toMatch(message)
   })

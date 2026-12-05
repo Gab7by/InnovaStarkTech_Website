@@ -18,7 +18,7 @@ export const bannedClaims: BannedClaim[] = [
   { slug: 'clinislab', pattern: /restore drill/i, reason: 'marked as planned on its security page' },
   { slug: 'clinislab', pattern: /trusted by/i, reason: 'no customer figures or logos are shown' },
   { slug: 'clinislab', pattern: /testimonial/i, reason: 'no testimonials exist' },
-  { slug: 'clinislab', pattern: /(GH₵|GHS|₵)\s?\d/i, reason: 'prices are not published' },
+  { slug: 'clinislab', pattern: /(GH₵|GHS|₵)\s?\d/i, reason: 'amounts change: link to clinislab.com/pricing instead of copying them' },
   { slug: 'clinislab', pattern: /demo video/i, reason: 'the video has not been recorded' },
   { slug: 'clinislab', pattern: /sign in\b/i, reason: 'visitors are sent to request a demo, not to sign in' },
 
@@ -42,4 +42,37 @@ export function claimsIn(slug: string, texts: string[]): string[] {
     .filter((claim) => !claim.slug || claim.slug === slug)
     .filter((claim) => texts.some((text) => claim.pattern.test(text)))
     .map((claim) => `${claim.pattern}: ${claim.reason}`)
+}
+
+/**
+ * Features that ClinisLab includes only on some plans. Naming one without its plan would read as
+ * "included in the monthly fee", so the wording must carry the plan (or add-on) with it.
+ */
+const planGated: { slug: string; mention: RegExp; qualified: RegExp; reason: string }[] = [
+  {
+    slug: 'clinislab',
+    mention: /(?<![A-Za-z])API(?![A-Za-z])|webhook/i,
+    qualified: /(?<![A-Za-z])plan/i,
+    reason: 'the API and webhooks are on the Lab Professional plan only: name the plan',
+  },
+  {
+    slug: 'clinislab',
+    mention: /analy[sz]er/i,
+    qualified: /(?<![A-Za-z])plan|add-on|Lab Professional/i,
+    reason: 'analyser connections depend on the plan (two on Lab Professional, add-ons elsewhere): name the plan',
+  },
+  {
+    slug: 'clinislab',
+    // The feature is "Complaints, audits, reviews and risks"; the tamper-evident audit log is a different feature.
+    mention: /complaints/i,
+    qualified: /(?<![A-Za-z])plan/i,
+    reason: 'complaints, audits and risks are on the Lab Standard and Lab Professional plans: name the plans',
+  },
+]
+
+/** One message per feature mentioned without the plan it depends on. */
+export function unqualifiedPlanFeatures(slug: string, texts: string[]): string[] {
+  return planGated
+    .filter((rule) => rule.slug === slug)
+    .flatMap((rule) => texts.filter((text) => rule.mention.test(text) && !rule.qualified.test(text)).map(() => rule.reason))
 }

@@ -1,7 +1,7 @@
 import { categories } from '@/content/categories'
 import type { Project, Sector, Service } from '@/content/types'
 import { topics } from '@/lib/contact/topics'
-import { claimsIn } from './claims'
+import { claimsIn, unqualifiedPlanFeatures } from './claims'
 
 const PLACEHOLDER = /\b(lorem|ipsum|todo|tbd|placeholder)\b|example\.com/i
 
@@ -69,6 +69,8 @@ export function validateContent({ services, sectors, projects }: Content): strin
     if (project.features.length === 0 || project.features.some((feature) => !feature.trim()))
       errors.push(`${project.slug}: features must not be empty or blank`)
 
+    if (project.flagship && !project.product) errors.push(`${project.slug}: a flagship needs a product page`)
+
     if (project.product) {
       if (!(topics as string[]).includes(project.product.topic))
         errors.push(`${project.slug}: unknown topic "${project.product.topic}"`)
@@ -79,6 +81,7 @@ export function validateContent({ services, sectors, projects }: Content): strin
     }
 
     for (const reason of claimsIn(project.slug, strings(project))) errors.push(`${project.slug}: banned claim ${reason}`)
+    for (const reason of unqualifiedPlanFeatures(project.slug, strings(project))) errors.push(`${project.slug}: ${reason}`)
   }
 
   for (const text of strings({ services, sectors, projects })) {

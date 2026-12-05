@@ -34,10 +34,16 @@ describe('approvalSections', () => {
     expect(all).toContain('Records: Records are kept separate for each lab')
   })
 
-  test('lists the homepage product section', () => {
-    const all = lines('Homepage product section')
-    expect(all).toContain(home.product.heading)
-    for (const highlight of home.product.highlights) expect(all).toContain(highlight)
+  test("lists the product's own homepage teaser and headings with its page", () => {
+    const product = fixtureProduct()
+    const all = lines('Project: Fixture Lab', [product])
+    const { teaser } = product.product!
+    expect(all).toContain(`Teaser heading: ${teaser.heading}`)
+    expect(all).toContain(`Teaser: ${teaser.lead}`)
+    for (const highlight of teaser.highlights) expect(all).toContain(`Teaser highlight: ${highlight}`)
+    expect(all).toContain('Capabilities heading: What a lab can do')
+    expect(all).toContain('Closing heading: See it working in your lab')
+    expect(all).toContain('Pricing link: See plans on the product site')
   })
 
   test('leaves out project sections when there are no projects', () => {

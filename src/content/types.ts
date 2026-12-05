@@ -63,9 +63,19 @@ export type ProjectLink =
 export type ProductPage = {
   /** The contact topic its demo and sales buttons open. */
   topic: Topic
+  /** The homepage section for a flagship: its own words, so another flagship never shows these. */
+  teaser: {
+    heading: string
+    lead: string
+    highlights: [string, string, string, string]
+    primary: string
+    secondary: string
+  }
+  capabilitiesHeading: string
+  closing: { heading: string; body: string }
   groups: { id: string; title: string; summary: string; items: [string, ...string[]]; shot?: number }[]
   steps: { name: string; detail: string }[]
-  pricing: { title: string; points: string[]; note: string }
+  pricing: { title: string; points: string[]; note: string; link?: { label: string; href: `https://${string}` } }
   records: { title: string; points: string[] }
 }
 

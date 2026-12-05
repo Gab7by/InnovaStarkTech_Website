@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { bannedClaims, claimsIn } from '@/lib/claims'
+import { bannedClaims, claimsIn, unqualifiedPlanFeatures } from '@/lib/claims'
 
 describe('banned claims', () => {
   test.each([
@@ -49,5 +49,28 @@ describe('banned claims', () => {
 
   test('every rule explains itself', () => {
     for (const claim of bannedClaims) expect(claim.reason.length).toBeGreaterThan(5)
+  })
+})
+
+describe('features that depend on the plan', () => {
+  test.each([
+    'An API and webhooks',
+    'Analyser connections using ASTM or HL7',
+    'Complaints, audits, reviews and risks',
+  ])('needs its plan named: "%s"', (text) => {
+    expect(unqualifiedPlanFeatures('clinislab', [text])).not.toEqual([])
+  })
+
+  test.each([
+    'An API and webhooks (Lab Professional plan)',
+    'Analyser connections using ASTM or HL7: two are included on Lab Professional, and on other plans each analyser is an add-on',
+    'Complaints, audits, reviews and risks (Lab Standard and Lab Professional plans)',
+    'Reagent stock',
+  ])('passes once qualified: "%s"', (text) => {
+    expect(unqualifiedPlanFeatures('clinislab', [text])).toEqual([])
+  })
+
+  test('applies only to ClinisLab', () => {
+    expect(unqualifiedPlanFeatures('another-client', ['An API and webhooks'])).toEqual([])
   })
 })

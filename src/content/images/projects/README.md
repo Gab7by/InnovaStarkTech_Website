@@ -38,6 +38,8 @@ import dashboard from './images/projects/my-product/dashboard.webp'
    `docs/claims-checklist.md`. Run `npm run images:check` for image size.
 4. **Approve the wording.** Run `npm run content:approval` and have the company tick the new lines.
 
-The first project flagged `flagship: true` gets the menu link, the homepage section and the lead card;
-give it a `product` page (see ClinisLab) so its buttons have somewhere to go. Only launched products
+The project flagged `flagship: true` gets the menu link, the homepage section and the lead card. It must
+have a `product` page (a test enforces this). Its homepage words, page headings and closing invitation
+are part of that `product` object (`teaser`, `capabilitiesHeading`, `closing`), so a different flagship
+never shows another product's wording. Only launched products
 you have permission to show belong here.

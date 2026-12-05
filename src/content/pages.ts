@@ -57,15 +57,12 @@ export const pages = {
     opensNewTab: '(opens in a new tab)',
   },
   product: {
-    capabilities: 'What a lab can do',
     screens: 'See it',
     steps: 'Getting started',
     demo: 'Request a demo',
     sales: 'Contact sales',
     getStarted: 'Get started',
     explore: 'Explore',
-    closingHeading: 'See it working in your lab',
-    closingBody: 'Book a demo and we will show you the system, or ask us anything about it.',
   },
   contact: {
     description: 'Book a consultation, ask about a project or propose a partnership with InnovaStark Technologies.',

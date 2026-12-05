@@ -2,8 +2,6 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, test } from 'vitest'
 import { ProductDetail } from '@/components/sections/product-detail'
 import { ProductFeature } from '@/components/sections/product-feature'
-import { home } from '@/content/home'
-import { claimsIn } from '@/lib/claims'
 import { fixtureProduct } from '../fixtures/projects'
 
 const headings = (html: string, tag: string) =>
@@ -55,19 +53,44 @@ describe('ProductDetail', () => {
     expect(pricing).not.toMatch(/\d/)
   })
 
+  test("links to the product's own plans and prices", () => {
+    expect(html).toContain('href="https://fixture.test/pricing"')
+    expect(html).toContain('See plans on the product site')
+  })
+
+  test("uses the product's own headings", () => {
+    const other = renderToStaticMarkup(
+      <ProductDetail
+        project={fixtureProduct({
+          product: { ...product.product!, capabilitiesHeading: 'What a clinic can do', closing: { heading: 'Try it', body: 'Ask us.' } },
+        })}
+      />,
+    )
+    expect(headings(other, 'h2')).toContain('What a clinic can do')
+    expect(headings(other, 'h2')).toContain('Try it')
+  })
+
   test('lists the steps in order', () => {
     expect(html).toMatch(/<ol[^>]*>.*Ask for a demo.*<\/ol>/s)
   })
 })
 
 describe('ProductFeature (homepage)', () => {
-  const html = renderToStaticMarkup(<ProductFeature project={fixtureProduct()} />)
+  const product = fixtureProduct()
+  const html = renderToStaticMarkup(<ProductFeature project={product} />)
 
-  test('has its own labelled heading and four highlights', () => {
-    expect(html).toContain('id="clinislab-title"')
-    expect(headings(html, 'h2')).toEqual([home.product.heading])
-    expect(home.product.highlights).toHaveLength(4)
-    for (const highlight of home.product.highlights) expect(html).toContain(highlight)
+  test("uses the product's own words, not another product's", () => {
+    const { teaser } = product.product!
+    expect(headings(html, 'h2')).toEqual([teaser.heading])
+    expect(html).toContain(teaser.lead)
+    for (const highlight of teaser.highlights) expect(html).toContain(highlight)
+  })
+
+  test('takes its section id from the project, so another flagship gets its own', () => {
+    expect(html).toContain('id="fixture-product-title"')
+    expect(html).toContain('aria-labelledby="fixture-product-title"')
+    const other = renderToStaticMarkup(<ProductFeature project={fixtureProduct({ slug: 'second-lab' })} />)
+    expect(other).toContain('id="second-lab-title"')
   })
 
   test('leads to the demo request and to the product page', () => {
@@ -75,8 +98,4 @@ describe('ProductFeature (homepage)', () => {
     expect(html).toContain('href="/projects/fixture-product"')
   })
 
-  test('says only what can be shown to be true', () => {
-    const texts = [home.product.heading, home.product.lead, ...home.product.highlights]
-    expect(claimsIn('clinislab', texts)).toEqual([])
-  })
 })

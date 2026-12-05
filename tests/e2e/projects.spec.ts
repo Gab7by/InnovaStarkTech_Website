@@ -111,7 +111,7 @@ test.describe('the flagship product', () => {
   test('the homepage and menu lead to it', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/')
-    await expect(page.locator('section[aria-labelledby="clinislab-title"]')).toBeAttached()
+    await expect(page.locator(`section[aria-labelledby="${flagship}-title"]`)).toBeAttached()
     const nav = page.getByRole('banner').getByRole('navigation', { name: 'Main' })
     await expect(nav.locator(`a[href="/projects/${flagship}"]`)).toBeVisible()
   })

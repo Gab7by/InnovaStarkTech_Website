@@ -28,7 +28,10 @@ for (const target of targets[slug]) {
   if (hostname.startsWith('app.')) throw new Error(`Refusing to open an application address: ${target.url}`)
 
   // A fresh context per page: no cookies, storage or login carries over.
-  const context = await browser.newContext({ ...viewports[target.viewport], reducedMotion: 'reduce', locale: 'en-GH' })
+  const base = viewports[target.viewport]
+  // `height` crops the view, for example to leave out a row of goods that carry other companies' brands.
+  const viewport = { ...base.viewport, height: target.height ?? base.viewport.height }
+  const context = await browser.newContext({ ...base, viewport, reducedMotion: 'reduce', locale: 'en-GH' })
   const page = await context.newPage()
   const response = await page.goto(target.url, { waitUntil: 'networkidle', timeout: 45000 })
   if (!response || response.status() >= 400) console.warn(`  ! ${target.url} answered ${response?.status()}`)

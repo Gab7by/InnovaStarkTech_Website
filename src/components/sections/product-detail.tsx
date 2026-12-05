@@ -53,7 +53,7 @@ export function ProductDetail({ project }: { project: Project }) {
 
       <Section labelledBy="capabilities-title">
         <h2 id="capabilities-title" className="text-h2">
-          {copy.capabilities}
+          {product.capabilitiesHeading}
         </h2>
         <div className="mt-10">
           {product.groups.map((group) => {
@@ -132,6 +132,11 @@ export function ProductDetail({ project }: { project: Project }) {
               ))}
             </ul>
             <p className="mt-4 text-ink-muted">{product.pricing.note}</p>
+            {product.pricing.link && (
+              <div className="mt-1">
+                <ExternalLink href={product.pricing.link.href}>{product.pricing.link.label}</ExternalLink>
+              </div>
+            )}
             <div className="mt-6 flex flex-col sm:flex-row">
               <ButtonLink href={demo} variant="primary">
                 {copy.getStarted}
@@ -159,8 +164,8 @@ export function ProductDetail({ project }: { project: Project }) {
       <CtaBand
         href={demo}
         label={copy.demo}
-        heading={copy.closingHeading}
-        body={copy.closingBody}
+        heading={product.closing.heading}
+        body={product.closing.body}
         secondary={{ href: demo, label: copy.sales }}
       />
     </>

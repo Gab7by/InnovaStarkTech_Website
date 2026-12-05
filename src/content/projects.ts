@@ -4,11 +4,8 @@ import catalog from './images/projects/clinislab/catalog.webp'
 import prices from './images/projects/clinislab/prices.webp'
 import ranges from './images/projects/clinislab/ranges.webp'
 import setup from './images/projects/clinislab/setup.webp'
-import shopMobile from './images/projects/miss-betty-imports/catalogue-mobile.webp'
-import catalogue from './images/projects/miss-betty-imports/catalogue.webp'
 import shopPhone from './images/projects/miss-betty-imports/shop-mobile.webp'
 import shop from './images/projects/miss-betty-imports/shop.webp'
-import discipleship from './images/projects/the-menorah/discipleship.webp'
 import giving from './images/projects/the-menorah/giving.webp'
 import library from './images/projects/the-menorah/library.webp'
 import overview from './images/projects/the-menorah/overview.webp'
@@ -63,6 +60,23 @@ export const projects: Project[] = [
     links: [{ kind: 'visit', label: 'Explore ClinisLab', href: 'https://clinislab.com' }],
     product: {
       topic: 'clinislab-demo',
+      teaser: {
+        heading: 'Run your lab on records you can trust.',
+        lead: 'ClinisLab is our laboratory management software for diagnostic labs in Ghana, in three plans with a 30-day free trial and prices in cedis.',
+        highlights: [
+          'Set up a lab with a guided checklist',
+          'Register patients and bill walk-in, corporate and insurer clients',
+          'Track barcoded specimens from collection to result',
+          'Issue PDF reports that can be checked with a QR code',
+        ],
+        primary: 'Request a demo',
+        secondary: 'See what it does',
+      },
+      capabilitiesHeading: 'What a lab can do',
+      closing: {
+        heading: 'See it working in your lab',
+        body: 'Book a demo and we will show you the system, or ask us anything about it.',
+      },
       groups: [
         {
           id: 'setup',
@@ -121,14 +135,15 @@ export const projects: Project[] = [
           summary: 'Keep the lab working to its own standards.',
           items: [
             'Internal quality control with Westgard rules',
-            'Complaints, audits, risks and training records',
+            'Training and competency records',
+            'Complaints, audits, reviews and risks (Lab Standard and Lab Professional plans)',
           ],
         },
         {
           id: 'operations',
           title: 'Operations',
           summary: 'Run the day-to-day of the lab.',
-          items: ['Reagent stock', 'Equipment and maintenance', 'Branches and collection centres'],
+          items: ['Reagent stock', 'Equipment and maintenance'],
         },
         {
           id: 'insight',
@@ -136,8 +151,8 @@ export const projects: Project[] = [
           summary: 'See how the lab is doing and connect it to other systems.',
           items: [
             'Reports and analytics with CSV export',
-            'Connections to analysers using ASTM or HL7',
-            'An API and webhooks',
+            'Analyser connections using ASTM or HL7: two are included on Lab Professional, and on other plans each analyser is an add-on',
+            'An API and webhooks (Lab Professional plan)',
           ],
         },
       ],
@@ -149,12 +164,15 @@ export const projects: Project[] = [
       pricing: {
         title: 'Pricing',
         points: [
-          'One monthly fee per lab',
+          'Three plans: Lab Starter, Lab Standard and Lab Professional',
+          'One monthly fee per lab, or a yearly option',
           'No setup fee',
           'A 30-day free trial that starts when you activate',
           'Priced in cedis',
+          'Some features depend on the plan',
         ],
-        note: 'Prices are given on request when you ask for a demo.',
+        note: 'Current plans and prices are on clinislab.com. Ask us which plan suits your lab when you request a demo.',
+        link: { label: 'See plans and prices on clinislab.com', href: 'https://clinislab.com/pricing/' },
       },
       records: {
         title: "Your lab's records",
@@ -199,7 +217,6 @@ export const projects: Project[] = [
       desk(overview, 'Three screens of The Menorah app: the sermon library, the audio player and the giving page'),
       mob(player, 'The Menorah audio player playing a recorded sermon, with speed controls', 'Listen to sermons'),
       mob(library, 'The Menorah library listing recorded sermons, with a search box', 'The library'),
-      mob(discipleship, 'The Menorah discipleship page, listing learning paths', 'Discipleship'),
       mob(giving, 'The Menorah giving page, listing ways to support the ministry', 'Giving'),
     ],
     links: [
@@ -239,10 +256,8 @@ export const projects: Project[] = [
     services: ['small-business'],
     ld: 'CreativeWork',
     screenshots: [
-      desk(shop, 'The Miss Betty Imports shop showing laptops, sneakers and vanity sets with prices in cedis and Add to cart buttons', 'Browse the shop'),
-      desk(catalogue, 'The Miss Betty Imports shop showing kitchenware, an embroidery machine and washing machines with prices in cedis', 'Goods across many categories'),
+      desk(shop, 'The Miss Betty Imports shop showing vanity sets and a wallpaper with prices in cedis and Add to cart and Buy now buttons', 'Browse the shop'),
       mob(shopPhone, 'The shop on a phone, showing vanity sets and wallpaper with Add and Buy now buttons', 'On a phone'),
-      mob(shopMobile, 'The shop on a phone, showing an embroidery machine and washing machines', 'On a phone'),
     ],
     links: [{ kind: 'visit', label: 'Visit Miss Betty Imports', href: 'https://missbettyimport.com' }],
   },
