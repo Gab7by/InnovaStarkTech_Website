@@ -1,13 +1,16 @@
 import { Section } from '@/components/ui/section'
 import { home } from '@/content/home'
 import type { Project } from '@/content/types'
+import { gridProjects } from '@/lib/projects'
 import { ProjectCard } from './project-card'
 
 export function FeaturedProjects({ projects }: { projects: Project[] }) {
-  if (projects.length === 0) return null
+  // The flagship has its own homepage section.
+  const others = gridProjects(projects)
+  if (others.length === 0) return null
 
-  const flagged = projects.filter((project) => project.featured)
-  const shown = flagged.length > 0 ? flagged : projects.slice(0, 2)
+  const flagged = others.filter((project) => project.featured)
+  const shown = flagged.length > 0 ? flagged : others.slice(0, 2)
 
   return (
     <Section labelledBy="projects-title">
