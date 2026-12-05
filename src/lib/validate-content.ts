@@ -36,7 +36,7 @@ export function validateContent({ services, sectors, projects }: Content): strin
 
   for (const project of projects) {
     checkServices(project.slug, project.services)
-    checkSectors(project.slug, [project.sector])
+    if (project.sector) checkSectors(project.slug, [project.sector])
     if (project.screenshots.length === 0) errors.push(`${project.slug}: needs a screenshot`)
     if (project.screenshots.some((shot) => !shot.alt.trim())) errors.push(`${project.slug}: screenshot alt text is empty`)
     if (project.links.some((link) => !link.href.startsWith('https://')))

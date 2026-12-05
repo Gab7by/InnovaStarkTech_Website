@@ -7,12 +7,46 @@ export function fixtureProject(overrides: Partial<Project> = {}): Project {
   return {
     slug: 'fixture-one',
     name: 'Fixture Product',
+    categories: ['web-applications'],
+    origin: 'client-work',
     summary: 'A product that exists only in tests.',
     description: 'Used to prove that project cards render.',
+    problem: 'Fixtures had nowhere to live.',
+    solution: 'A fixture file.',
+    contribution: 'We wrote the fixture.',
+    features: ['A first fixture feature', 'A second fixture feature'],
     sector: 'healthcare',
     services: ['healthtech'],
     screenshots: [{ src: image, alt: 'Fixture dashboard screen', device: 'desktop' }],
-    links: [{ label: 'Visit Fixture Product', href: 'https://fixture.test' }],
+    links: [{ kind: 'visit', label: 'Visit Fixture Product', href: 'https://fixture.test' }],
+    ld: 'CreativeWork',
     ...overrides,
   }
+}
+
+/** A flagship product with its extra page, for tests of the product layout. */
+export function fixtureProduct(overrides: Partial<Project> = {}): Project {
+  return fixtureProject({
+    slug: 'fixture-product',
+    name: 'Fixture Lab',
+    categories: ['healthcare-technology', 'saas-products'],
+    origin: 'own-product',
+    flagship: true,
+    ld: 'SoftwareApplication',
+    product: {
+      topic: 'clinislab-demo',
+      groups: [
+        { id: 'setup', title: 'Set-up', summary: 'Getting started.', items: ['Guided setup'], shot: 0 },
+        { id: 'results', title: 'Results', summary: 'Working with results.', items: ['Result entry'] },
+      ],
+      steps: [{ name: 'Ask for a demo', detail: 'We show you the system.' }],
+      pricing: {
+        title: 'One monthly fee',
+        points: ['One monthly fee per lab', 'No setup fee'],
+        note: 'Amounts are given on request.',
+      },
+      records: { title: 'Records', points: ['Records are kept separate for each lab'] },
+    },
+    ...overrides,
+  })
 }

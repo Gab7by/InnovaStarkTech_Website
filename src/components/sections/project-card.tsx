@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { categoryLabel } from '@/content/categories'
 import { sectors } from '@/content/sectors'
 import type { Project, Shot } from '@/content/types'
 
@@ -49,7 +50,7 @@ export function ProjectCard({
       <div className="min-w-0">
         <Heading className="font-sans text-h3 break-words">{project.name}</Heading>
         <p className="mt-2 text-small text-ink-subtle">
-          {[sector?.name, project.year].filter(Boolean).join(', ')}
+          {[sector?.name ?? categoryLabel(project.categories[0]), project.year].filter(Boolean).join(', ')}
         </p>
         <p className="mt-4 text-lead">{project.summary}</p>
         {detailed && <p className="mt-4 text-ink-muted">{project.description}</p>}

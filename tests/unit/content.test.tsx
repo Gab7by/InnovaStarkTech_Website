@@ -81,12 +81,12 @@ describe('validateContent', () => {
   test.each<[string, Project[], RegExp]>([
     ['a duplicate slug', [fixtureProject(), fixtureProject()], /duplicate project slug "fixture-one"/],
     ['empty alt text', [fixtureProject({ screenshots: [{ ...fixtureProject().screenshots[0], alt: ' ' }] })], /alt text/],
-    ['an insecure link', [fixtureProject({ links: [{ label: 'Visit', href: 'http://fixture.test' as `https://${string}` }] })], /https/],
+    ['an insecure link', [fixtureProject({ links: [{ kind: 'visit', label: 'Visit', href: 'http://fixture.test' as `https://${string}` }] })], /https/],
     ['an unknown service', [fixtureProject({ services: ['nope' as Project['services'][number]] })], /unknown service "nope"/],
     ['an unknown sector', [fixtureProject({ sector: 'mining' as Project['sector'] })], /unknown sector "mining"/],
     ['lorem text', [fixtureProject({ summary: 'Lorem ipsum dolor' })], /placeholder/],
     ['a TODO', [fixtureProject({ description: 'TODO: write this' })], /placeholder/],
-    ['an example.com link', [fixtureProject({ links: [{ label: 'Visit', href: 'https://example.com' }] })], /placeholder/],
+    ['an example.com link', [fixtureProject({ links: [{ kind: 'visit', label: 'Visit', href: 'https://example.com' }] })], /placeholder/],
   ])('rejects %s', (_name, list, message) => {
     expect(withProjects(...list).join('\n')).toMatch(message)
   })
